@@ -1,11 +1,13 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Github, ExternalLink, ArrowUpRight, X, ChevronRight, Gamepad2, BarChart3, Globe, Layers, HelpCircle, Stethoscope } from "lucide-react";
+import { Github, ExternalLink, ArrowUpRight, X, ChevronRight, Gamepad2, BarChart3, Globe, Layers, HelpCircle, Stethoscope, Terminal } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Project {
   id: string;
+  projectNumber: string;
+  categoryTag: string;
   title: string;
   tagline: string;
   description: string;
@@ -25,6 +27,8 @@ interface Project {
 const projects: Project[] = [
   {
     id: "campussync",
+    projectNumber: "// 01 PROJECT",
+    categoryTag: "Workspace & AI",
     title: "CampusSync — Smart Student Workspace",
     tagline: "Semester Workspace & Student Collaboration Hub",
     description:
@@ -55,6 +59,8 @@ const projects: Project[] = [
   },
   {
     id: "rajachess",
+    projectNumber: "// 02 PROJECT",
+    categoryTag: "Game Dev & Audio API",
     title: "RajaChess — Multiplayer Chess",
     tagline: "Framework-Free 2P, 3P & 4P Chess Engine",
     description:
@@ -87,6 +93,8 @@ const projects: Project[] = [
   },
   {
     id: "smart-bharat",
+    projectNumber: "// 03 PROJECT",
+    categoryTag: "Civic Tech & Platform",
     title: "Smart Bharat — Civic Companion",
     tagline: "AI-Powered Civic Issue Tracker & Assistant",
     description:
@@ -117,6 +125,8 @@ const projects: Project[] = [
   },
   {
     id: "quizfunnel",
+    projectNumber: "// 04 PROJECT",
+    categoryTag: "AI Funnels & Evaluation",
     title: "QuizFunnel — AI-Powered Quiz Platform",
     tagline: "Interactive Quiz Funnels & Assessment System",
     description:
@@ -147,6 +157,8 @@ const projects: Project[] = [
   },
   {
     id: "medical-assistant",
+    projectNumber: "// 05 PROJECT",
+    categoryTag: "Healthcare AI & Vision",
     title: "Medical Assistant — AI Healthcare Companion",
     tagline: "Gemini Vision Prescription & Health Scanner",
     description:
@@ -177,6 +189,8 @@ const projects: Project[] = [
   },
   {
     id: "eda-tool",
+    projectNumber: "// 06 PROJECT",
+    categoryTag: "Data Science & Pipeline",
     title: "Exploratory Data Analysis Tool",
     tagline: "Data Cleaning, Feature Engineering & Visualization Pipeline",
     description:
@@ -222,7 +236,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
       >
         {/* Backdrop */}
         <motion.div
-          className="absolute inset-0 bg-background/80 backdrop-blur-md"
+          className="absolute inset-0 bg-background/85 backdrop-blur-xl"
           onClick={onClose}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -231,7 +245,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         {/* Modal panel */}
         <motion.div
-          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-border bg-card shadow-2xl shadow-black/40 z-10"
+          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/15 bg-card/95 shadow-2xl shadow-black/80 z-10 font-sans"
           initial={{ opacity: 0, y: 40, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.97 }}
@@ -241,15 +255,16 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className={`absolute top-0 left-0 right-0 h-1 rounded-t-3xl bg-gradient-to-r ${project.accent.replace("/20", "/80").replace("/10", "/60")}`} />
 
           <div className="p-7 md:p-9">
-            {/* Top bar */}
+            {/* Top bar with tech tags */}
             <div className="flex items-start justify-between mb-6">
               <div className="flex items-center gap-4">
                 <div className={`w-12 h-12 rounded-2xl border border-border bg-gradient-to-br ${project.accent} flex items-center justify-center`}>
                   <Icon size={22} className={project.accentIcon} />
                 </div>
                 <div>
-                  <h2 className="text-xl md:text-2xl font-black">{project.title}</h2>
-                  <p className="text-sm text-muted-foreground mt-0.5">{project.tagline}</p>
+                  <div className="font-mono-tech text-xs text-primary font-bold">{project.projectNumber} · {project.categoryTag}</div>
+                  <h2 className="text-xl md:text-2xl font-black text-foreground">{project.title}</h2>
+                  <p className="text-xs text-muted-foreground mt-0.5">{project.tagline}</p>
                 </div>
               </div>
               <button
@@ -267,7 +282,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
             </p>
 
             {/* Tech tags */}
-            <div className="flex flex-wrap gap-2 mb-7">
+            <div className="flex flex-wrap gap-2 mb-7 font-mono-tech">
               {project.tags.map((tag) => (
                 <span
                   key={tag}
@@ -280,7 +295,9 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Features */}
             <div className="mb-7">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-primary mb-3">Key Features</h3>
+              <h3 className="text-xs font-mono-tech font-bold uppercase tracking-widest text-primary mb-3">
+                // KEY ARCHITECTURE FEATURES
+              </h3>
               <ul className="space-y-2">
                 {project.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
@@ -294,8 +311,10 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Code structure */}
             {project.structure && (
               <div className="mb-7">
-                <h3 className="text-sm font-bold uppercase tracking-widest text-primary mb-3">Directory Structure</h3>
-                <div className="rounded-xl border border-border bg-background overflow-hidden font-mono text-xs">
+                <h3 className="text-xs font-mono-tech font-bold uppercase tracking-widest text-primary mb-3">
+                  // DIRECTORY STRUCTURE
+                </h3>
+                <div className="rounded-xl border border-border bg-background overflow-hidden font-mono-tech text-xs">
                   {project.structure.map(({ path, desc }, i) => (
                     <div
                       key={path}
@@ -311,14 +330,14 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
 
             {/* Action buttons */}
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2 font-mono-tech">
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-md shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-md shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-0.5"
               >
-                <Github size={16} />
+                <Github size={15} />
                 Source Code
               </a>
               {project.liveUrl && (
@@ -326,9 +345,9 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold bg-secondary text-secondary-foreground border border-border hover:bg-secondary/80 hover:border-primary/30 transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-secondary text-secondary-foreground border border-border hover:bg-secondary/80 hover:border-primary/30 transition-all hover:-translate-y-0.5"
                 >
-                  <ExternalLink size={16} />
+                  <ExternalLink size={15} />
                   Live Demo
                 </a>
               )}
@@ -341,8 +360,6 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 }
 
 /* ─── Animated Card Wrapper ─────────────────────────────────────── */
-/* Each card gets its own IntersectionObserver for independent reveal */
-
 interface AnimatedCardProps {
   children: React.ReactNode;
   index: number;
@@ -355,14 +372,11 @@ function AnimatedCard({ children, index, project, onClick }: AnimatedCardProps) 
   const isMobile = useIsMobile();
   const isInView = useInView(cardRef, {
     once: true,
-    margin: isMobile ? "-20px" : "-60px",
+    margin: isMobile ? "-20px" : "-50px",
   });
 
-  // Calculate entry offset:
-  // On mobile devices, stick strictly to vertical translation to avoid any horizontal shift/overflow.
-  // On desktop, alternate slight horizontal offset alongside slide-up for an organic entrance.
   const yOffset = isMobile ? 32 : 44;
-  const xOffset = isMobile ? 0 : (index % 2 === 0 ? -16 : 16);
+  const xOffset = isMobile ? 0 : (index % 2 === 0 ? -14 : 14);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (isMobile) return;
@@ -384,8 +398,8 @@ function AnimatedCard({ children, index, project, onClick }: AnimatedCardProps) 
       }
       transition={{
         duration: 0.65,
-        delay: isMobile ? 0.05 : 0.06 + (index % 2) * 0.12,
-        ease: [0.22, 1, 0.36, 1], // Custom smooth cubic bezier curve
+        delay: isMobile ? 0.05 : 0.05 + (index % 2) * 0.12,
+        ease: [0.22, 1, 0.36, 1],
       }}
       whileHover={{
         y: isMobile ? 0 : -8,
@@ -396,7 +410,7 @@ function AnimatedCard({ children, index, project, onClick }: AnimatedCardProps) 
       data-testid={`card-project-${index}`}
       onClick={onClick}
       onMouseMove={handleMouseMove}
-      className={`project-card group relative rounded-2xl border ${project.accentBorder} bg-card overflow-hidden cursor-pointer will-change-transform`}
+      className={`project-card group relative rounded-2xl border ${project.accentBorder} bg-card/80 backdrop-blur-md overflow-hidden cursor-pointer will-change-transform shadow-lg shadow-black/30`}
       style={{ transformStyle: "preserve-3d" }}
     >
       {children}
@@ -410,7 +424,7 @@ export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
-    <section id="projects" className="py-28" ref={ref}>
+    <section id="projects" className="py-24 relative" ref={ref}>
       {/* Project Detail Modal */}
       {selectedProject && (
         <ProjectModal
@@ -420,21 +434,27 @@ export default function Projects() {
       )}
 
       <div className="max-w-6xl mx-auto px-6">
+        {/* Header styled like video's // FEATURED ENGINEERING PROJECTS */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-14"
         >
-          <span className="text-xs font-bold tracking-widest uppercase text-primary mb-3 block">Projects</span>
-          <h2 className="font-display text-4xl md:text-5xl font-black">
+          <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
+            <span>// FEATURED ENGINEERING PROJECTS</span>
+            <span className="text-border">/</span>
+            <span className="text-muted-foreground font-normal">PRODUCTION REPOSITORIES</span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
             Things I've Built
           </h2>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-            Real projects — student workspaces, chess engines, civic platforms, web apps, and data analytics pipelines. Click any card to explore details.
+          <p className="mt-3 text-muted-foreground max-w-xl text-sm sm:text-base">
+            Real projects — student workspaces, chess engines, civic platforms, web apps, and data analytics pipelines. Click any card to inspect code structure and specs.
           </p>
         </motion.div>
 
+        {/* 2-Column Responsive Grid */}
         <div className="grid md:grid-cols-2 gap-6">
           {projects.map((project, i) => {
             const Icon = project.icon;
@@ -446,9 +466,9 @@ export default function Projects() {
                 onClick={() => setSelectedProject(project)}
               >
                 {/* Gradient background */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-50 transition-opacity duration-500 group-hover:opacity-80`} />
+                <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-40 transition-opacity duration-500 group-hover:opacity-75`} />
 
-                {/* Hover glow overlay */}
+                {/* Hover spotlight glow overlay */}
                 <div className="project-card-glow absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                 {/* Shimmer sweep on hover */}
@@ -456,28 +476,43 @@ export default function Projects() {
 
                 <div className="relative p-7 flex flex-col h-full justify-between">
                   <div>
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl border border-border/60 bg-background/60 flex items-center justify-center transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-3">
-                          <Icon size={18} className={`${project.accentIcon} transition-all duration-500 group-hover:drop-shadow-[0_0_8px_currentColor]`} />
-                        </div>
-                        <div>
-                          <h3 className="text-lg font-black leading-tight">{project.title}</h3>
-                          <p className="text-xs text-muted-foreground mt-0.5">{project.tagline}</p>
-                        </div>
+                    {/* Top bar with Video-inspired technical badges */}
+                    <div className="flex items-center justify-between pb-3 mb-4 border-b border-border/50 font-mono-tech text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="text-primary font-bold">{project.projectNumber}</span>
+                        <span className="text-border">|</span>
+                        <span className="text-muted-foreground">{project.categoryTag}</span>
                       </div>
-                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-background border border-border text-muted-foreground shrink-0 ml-2">
+                      <span className="px-2 py-0.5 rounded-full bg-secondary/80 border border-border/80 text-[10px] font-bold text-muted-foreground">
                         {project.status}
                       </span>
                     </div>
 
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">{project.description}</p>
+                    {/* Project Title + Icon */}
+                    <div className="flex items-start gap-3.5 mb-3">
+                      <div className="w-10 h-10 rounded-xl border border-border/60 bg-background/70 flex items-center justify-center shrink-0 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-3">
+                        <Icon size={18} className={`${project.accentIcon} transition-all duration-500 group-hover:drop-shadow-[0_0_8px_currentColor]`} />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-black leading-tight text-foreground group-hover:text-primary transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className="text-xs text-muted-foreground mt-0.5 font-mono-tech">
+                          {project.tagline}
+                        </p>
+                      </div>
+                    </div>
 
-                    <div className="flex flex-wrap gap-1.5 mb-6">
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                      {project.description}
+                    </p>
+
+                    {/* Tech tags */}
+                    <div className="flex flex-wrap gap-1.5 mb-6 font-mono-tech">
                       {project.tags.slice(0, 4).map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs px-2.5 py-1 rounded-md bg-background/80 border border-border/80 transition-colors duration-300 group-hover:border-border"
+                          className="text-xs px-2.5 py-1 rounded-md bg-background/80 border border-border/80 text-foreground/90 transition-colors duration-300 group-hover:border-border"
                         >
                           {tag}
                         </span>
@@ -490,14 +525,15 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-border/40 transition-colors duration-300 group-hover:border-border/60">
-                    <div className="flex items-center gap-3">
+                  {/* Bottom bar with action links */}
+                  <div className="flex items-center justify-between pt-3 border-t border-border/50 font-mono-tech text-xs">
+                    <div className="flex items-center gap-3.5">
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+                        className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline hover:opacity-80 transition-opacity"
                       >
                         <Github size={14} />
                         Source Code
@@ -508,16 +544,17 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:underline"
+                          className="inline-flex items-center gap-1.5 font-bold text-emerald-400 hover:underline hover:opacity-80 transition-opacity"
                         >
-                          <ExternalLink size={13} />
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-indicator" />
                           Live Demo
+                          <ExternalLink size={12} />
                         </a>
                       )}
                     </div>
-                    <span className="flex items-center gap-1 text-xs text-muted-foreground group-hover:text-foreground transition-colors duration-300 font-medium">
-                      Details
-                      <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                    <span className="flex items-center gap-1 text-muted-foreground group-hover:text-foreground transition-colors font-medium">
+                      Specs
+                      <ArrowUpRight size={13} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
                     </span>
                   </div>
                 </div>

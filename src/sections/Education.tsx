@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { GraduationCap, Award, Shield, Cpu } from "lucide-react";
+import { GraduationCap, Award, Shield, Cpu, Terminal } from "lucide-react";
 
 const education = [
   {
@@ -14,11 +14,11 @@ const education = [
       "Pursuing a degree in Computer Science and Engineering with a focus on Python, Data Analytics, AI/ML, and Intelligent Systems.",
     highlights: ["Python", "Data Analytics", "AI / ML", "Intelligent Systems", "React", "TypeScript"],
     icon: GraduationCap,
-    accent: "from-primary/10 to-accent/5",
-    accentBorder: "border-primary/20",
+    accent: "from-primary/15 to-accent/5",
+    accentBorder: "border-primary/25",
     iconBg: "bg-primary/10 border-primary/20",
     iconColor: "text-primary",
-    badgeColor: "bg-primary/10 text-primary",
+    badgeColor: "bg-primary/10 text-primary border-primary/20",
   },
 ];
 
@@ -37,11 +37,11 @@ const certifications = [
     ],
     highlights: ["Artificial Intelligence", "Modern AI", "Cisco", "Professional Workflows"],
     icon: Award,
-    accent: "from-blue-500/10 to-cyan-500/5",
+    accent: "from-blue-500/15 to-cyan-500/5",
     accentBorder: "border-blue-400/25",
     iconBg: "bg-blue-500/10 border-blue-400/20",
     iconColor: "text-blue-400",
-    badgeColor: "bg-blue-500/10 text-blue-400",
+    badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
   },
   {
     type: "cert",
@@ -57,11 +57,11 @@ const certifications = [
     ],
     highlights: ["Generative AI", "Cybersecurity", "TCS iON", "AI for All"],
     icon: Award,
-    accent: "from-violet-500/10 to-purple-500/5",
+    accent: "from-violet-500/15 to-purple-500/5",
     accentBorder: "border-violet-400/25",
     iconBg: "bg-violet-500/10 border-violet-400/20",
     iconColor: "text-violet-400",
-    badgeColor: "bg-violet-500/10 text-violet-400",
+    badgeColor: "bg-violet-500/10 text-violet-400 border-violet-500/20",
   },
 ];
 
@@ -76,39 +76,39 @@ function TimelineCard({ entry, i, inView }: { entry: Entry; i: number; inView: b
       key={entry.degree}
       initial={{ opacity: 0, x: -24 }}
       animate={inView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 0.55, delay: 0.1 + i * 0.15 }}
+      transition={{ duration: 0.55, delay: 0.1 + i * 0.12 }}
       data-testid={`card-education-${i}`}
       className="relative md:pl-20"
     >
       {/* Side icon */}
-      <div className={`hidden md:flex absolute left-0 top-6 w-16 h-16 rounded-2xl border items-center justify-center ${entry.iconBg}`}>
-        <Icon size={22} className={entry.iconColor} />
+      <div className={`hidden md:flex absolute left-0 top-6 w-14 h-14 rounded-2xl border items-center justify-center ${entry.iconBg} backdrop-blur-md shadow-lg shadow-black/20`}>
+        <Icon size={20} className={entry.iconColor} />
       </div>
 
-      <div className={`rounded-2xl border ${entry.accentBorder} bg-card p-6 md:p-7 hover:shadow-lg transition-all relative overflow-hidden`}>
+      <div className={`rounded-2xl border ${entry.accentBorder} bg-card/75 backdrop-blur-md p-6 md:p-7 hover:shadow-xl hover:border-primary/40 transition-all relative overflow-hidden`}>
         {/* Subtle bg gradient */}
         <div className={`absolute inset-0 bg-gradient-to-br ${entry.accent} opacity-40`} />
 
         <div className="relative">
           <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
             <div>
-              <h3 className="text-lg font-black leading-tight">{entry.degree}</h3>
-              <p className={`font-semibold text-sm mt-0.5 ${entry.iconColor}`}>{entry.institution}</p>
+              <h3 className="text-lg font-black leading-tight text-foreground">{entry.degree}</h3>
+              <p className={`font-mono-tech font-semibold text-xs mt-1 ${entry.iconColor}`}>{entry.institution}</p>
             </div>
-            <span className={`text-xs font-bold px-3 py-1 rounded-full shrink-0 ${entry.badgeColor}`}>
+            <span className={`font-mono-tech text-xs font-bold px-3 py-1 rounded-full border shrink-0 ${entry.badgeColor}`}>
               {entry.period}
             </span>
           </div>
 
           {/* Sub-details pills for certs */}
           {hasSub && (
-            <div className="flex flex-wrap gap-2 mb-3">
+            <div className="flex flex-wrap gap-2 mb-3 font-mono-tech">
               {(entry as typeof certifications[0]).subDetails.map(({ label, icon: SubIcon }) => (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full border border-border bg-background/60 text-muted-foreground font-medium"
+                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg border border-border bg-background/70 text-muted-foreground font-medium"
                 >
-                  <SubIcon size={10} className={entry.iconColor} />
+                  <SubIcon size={11} className={entry.iconColor} />
                   {label}
                 </span>
               ))}
@@ -117,11 +117,11 @@ function TimelineCard({ entry, i, inView }: { entry: Entry; i: number; inView: b
 
           <p className="text-sm text-muted-foreground leading-relaxed mb-4">{entry.description}</p>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 font-mono-tech">
             {entry.highlights.map((h) => (
               <span
                 key={h}
-                className="text-xs px-3 py-1 rounded-full bg-secondary text-secondary-foreground border border-border"
+                className="text-xs px-2.5 py-1 rounded-md bg-secondary/80 text-secondary-foreground border border-border/80"
               >
                 {h}
               </span>
@@ -138,28 +138,30 @@ export default function Education() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="education" className="py-28" ref={ref}>
+    <section id="education" className="py-24 relative" ref={ref}>
       <div className="max-w-4xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-14"
         >
-          <span className="text-xs font-bold tracking-widest uppercase text-primary mb-3 block">
-            Education &amp; Certifications
-          </span>
-          <h2 className="font-display text-4xl md:text-5xl font-black">
+          <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
+            <span>// ACADEMIC TIMELINE</span>
+            <span className="text-border">/</span>
+            <span className="text-muted-foreground font-normal">DEGREE &amp; CREDENTIALS</span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
             Academic Background
           </h2>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
-            B.Tech CSE degree in progress alongside industry certifications from Cisco and TCS.
+          <p className="mt-3 text-muted-foreground max-w-xl text-sm sm:text-base">
+            B.Tech CSE degree in progress alongside industry certifications from Cisco Networking Academy and TCS iON.
           </p>
         </motion.div>
 
-        {/* Education */}
-        <div className="relative mb-10">
-          <div className="absolute left-8 top-0 bottom-0 w-px bg-border hidden md:block" />
+        {/* Education Item */}
+        <div className="relative mb-12">
+          <div className="absolute left-7 top-0 bottom-0 w-px bg-border/60 hidden md:block" />
           <div className="space-y-8">
             {education.map((entry, i) => (
               <TimelineCard key={entry.degree} entry={entry} i={i} inView={inView} />
@@ -171,20 +173,20 @@ export default function Education() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex items-center gap-3 mb-6"
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex items-center gap-3 mb-8"
         >
-          <div className="flex-1 h-px bg-border" />
-          <span className="text-xs font-bold tracking-widest uppercase text-muted-foreground flex items-center gap-2">
-            <Award size={12} className="text-primary" />
-            Featured Certifications
+          <div className="flex-1 h-px bg-border/60" />
+          <span className="font-mono-tech text-xs font-bold tracking-widest uppercase text-muted-foreground flex items-center gap-2">
+            <Award size={13} className="text-primary" />
+            Verified Industry Certifications
           </span>
-          <div className="flex-1 h-px bg-border" />
+          <div className="flex-1 h-px bg-border/60" />
         </motion.div>
 
-        {/* Certifications */}
+        {/* Certifications Items */}
         <div className="relative">
-          <div className="absolute left-8 top-0 bottom-0 w-px bg-border hidden md:block" />
+          <div className="absolute left-7 top-0 bottom-0 w-px bg-border/60 hidden md:block" />
           <div className="space-y-8">
             {certifications.map((entry, i) => (
               <TimelineCard key={entry.degree} entry={entry} i={education.length + i} inView={inView} />

@@ -16,10 +16,12 @@ const queryClient = new QueryClient();
 function Portfolio() {
   const [dark, setDark] = useState(() => {
     if (typeof window !== "undefined") {
-      return localStorage.getItem("theme") === "dark" ||
-        (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      const stored = localStorage.getItem("theme");
+      if (stored) return stored === "dark";
+      // Default to true (dark theme) to match video showcase aesthetic
+      return true;
     }
-    return false;
+    return true;
   });
 
   useEffect(() => {
@@ -34,9 +36,9 @@ function Portfolio() {
   }, [dark]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-500 tech-grid-bg relative selection:bg-primary/30 selection:text-white">
       <Navbar dark={dark} onToggleDark={() => setDark(!dark)} />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Education />
