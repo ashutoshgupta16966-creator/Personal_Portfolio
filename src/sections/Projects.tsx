@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Github, ExternalLink, ArrowUpRight, X, ChevronRight, Gamepad2, BarChart3, Globe, Layers, HelpCircle, Stethoscope } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Project {
   id: string;
@@ -339,6 +340,70 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
   );
 }
 
+/* ─── Animated Card Wrapper ─────────────────────────────────────── */
+/* Each card gets its own IntersectionObserver for independent reveal */
+
+interface AnimatedCardProps {
+  children: React.ReactNode;
+  index: number;
+  project: Project;
+  onClick: () => void;
+}
+
+function AnimatedCard({ children, index, project, onClick }: AnimatedCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
+  const isInView = useInView(cardRef, {
+    once: true,
+    margin: isMobile ? "-20px" : "-60px",
+  });
+
+  // Calculate entry offset:
+  // On mobile devices, stick strictly to vertical translation to avoid any horizontal shift/overflow.
+  // On desktop, alternate slight horizontal offset alongside slide-up for an organic entrance.
+  const yOffset = isMobile ? 32 : 44;
+  const xOffset = isMobile ? 0 : (index % 2 === 0 ? -16 : 16);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isMobile) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
+    e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
+  };
+
+  return (
+    <motion.div
+      ref={cardRef}
+      initial={{ opacity: 0, y: yOffset, x: xOffset, scale: 0.98 }}
+      animate={
+        isInView
+          ? { opacity: 1, y: 0, x: 0, scale: 1 }
+          : { opacity: 0, y: yOffset, x: xOffset, scale: 0.98 }
+      }
+      transition={{
+        duration: 0.65,
+        delay: isMobile ? 0.05 : 0.06 + (index % 2) * 0.12,
+        ease: [0.22, 1, 0.36, 1], // Custom smooth cubic bezier curve
+      }}
+      whileHover={{
+        y: isMobile ? 0 : -8,
+        scale: isMobile ? 1 : 1.015,
+        transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
+      }}
+      whileTap={{ scale: 0.985, transition: { duration: 0.12 } }}
+      data-testid={`card-project-${index}`}
+      onClick={onClick}
+      onMouseMove={handleMouseMove}
+      className={`project-card group relative rounded-2xl border ${project.accentBorder} bg-card overflow-hidden cursor-pointer will-change-transform`}
+      style={{ transformStyle: "preserve-3d" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export default function Projects() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -374,22 +439,27 @@ export default function Projects() {
           {projects.map((project, i) => {
             const Icon = project.icon;
             return (
-              <motion.div
+              <AnimatedCard
                 key={project.id}
-                initial={{ opacity: 0, y: 28 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.55, delay: 0.1 + i * 0.12 }}
-                data-testid={`card-project-${i}`}
+                index={i}
+                project={project}
                 onClick={() => setSelectedProject(project)}
-                className={`group relative rounded-2xl border ${project.accentBorder} bg-card overflow-hidden hover:shadow-xl hover:shadow-black/10 hover:-translate-y-1.5 transition-all duration-300 cursor-pointer`}
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-50`} />
+                {/* Gradient background */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-50 transition-opacity duration-500 group-hover:opacity-80`} />
+
+                {/* Hover glow overlay */}
+                <div className="project-card-glow absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+
+                {/* Shimmer sweep on hover */}
+                <div className="project-card-shimmer absolute inset-0 rounded-2xl pointer-events-none" />
+
                 <div className="relative p-7 flex flex-col h-full justify-between">
                   <div>
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-xl border border-border/60 bg-background/60 flex items-center justify-center`}>
-                          <Icon size={18} className={project.accentIcon} />
+                        <div className="w-10 h-10 rounded-xl border border-border/60 bg-background/60 flex items-center justify-center transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-3">
+                          <Icon size={18} className={`${project.accentIcon} transition-all duration-500 group-hover:drop-shadow-[0_0_8px_currentColor]`} />
                         </div>
                         <div>
                           <h3 className="text-lg font-black leading-tight">{project.title}</h3>
@@ -407,7 +477,7 @@ export default function Projects() {
                       {project.tags.slice(0, 4).map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs px-2.5 py-1 rounded-md bg-background/80 border border-border/80"
+                          className="text-xs px-2.5 py-1 rounded-md bg-background/80 border border-border/80 transition-colors duration-300 group-hover:border-border"
                         >
                           {tag}
                         </span>
@@ -420,7 +490,7 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-border/40">
+                  <div className="flex items-center justify-between pt-2 border-t border-border/40 transition-colors duration-300 group-hover:border-border/60">
                     <div className="flex items-center gap-3">
                       <a
                         href={project.githubUrl}
@@ -445,13 +515,13 @@ export default function Projects() {
                         </a>
                       )}
                     </div>
-                    <span className="flex items-center gap-1 text-xs text-muted-foreground group-hover:text-foreground transition-colors font-medium">
+                    <span className="flex items-center gap-1 text-xs text-muted-foreground group-hover:text-foreground transition-colors duration-300 font-medium">
                       Details
-                      <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
                     </span>
                   </div>
                 </div>
-              </motion.div>
+              </AnimatedCard>
             );
           })}
         </div>

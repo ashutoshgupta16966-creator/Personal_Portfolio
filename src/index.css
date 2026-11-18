@@ -292,4 +292,96 @@
   .gradient-bg {
     background: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.08));
   }
+
+  /* ─── Project Card Premium Hover Effects ─────────────────────── */
+
+  /* Subtle border glow on hover */
+  .project-card {
+    transition: box-shadow 0.5s cubic-bezier(0.33, 1, 0.68, 1),
+                border-color 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+
+  .project-card:hover {
+    box-shadow:
+      0 8px 30px -4px rgba(0, 0, 0, 0.12),
+      0 0 0 1px hsl(var(--primary) / 0.12),
+      0 0 20px -4px hsl(var(--primary) / 0.08);
+  }
+
+  .dark .project-card:hover {
+    box-shadow:
+      0 8px 30px -4px rgba(0, 0, 0, 0.5),
+      0 0 0 1px hsl(var(--primary) / 0.2),
+      0 0 24px -4px hsl(var(--primary) / 0.12);
+  }
+
+  /* Soft radial glow overlay */
+  .project-card-glow {
+    background: radial-gradient(
+      600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      hsl(var(--primary) / 0.06),
+      transparent 40%
+    );
+  }
+
+  .dark .project-card-glow {
+    background: radial-gradient(
+      600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      hsl(var(--primary) / 0.08),
+      transparent 40%
+    );
+  }
+
+  /* Shimmer sweep on hover */
+  .project-card-shimmer {
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .project-card:hover .project-card-shimmer {
+    opacity: 1;
+  }
+
+  .project-card-shimmer::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      hsl(var(--primary) / 0.04) 45%,
+      hsl(var(--primary) / 0.08) 50%,
+      hsl(var(--primary) / 0.04) 55%,
+      transparent 60%
+    );
+    transform: translateX(-100%);
+    animation: none;
+  }
+
+  .project-card:hover .project-card-shimmer::after {
+    animation: shimmer-sweep 1.6s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+  }
+
+  @keyframes shimmer-sweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* ─── Reduced Motion ──────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card *,
+    .project-card-shimmer::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
