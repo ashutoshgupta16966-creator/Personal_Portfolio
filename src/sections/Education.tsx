@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { GraduationCap, Award, Shield, Cpu, Terminal } from "lucide-react";
+import { GraduationCap, Award, Shield, Cpu, Database } from "lucide-react";
 
 const education = [
   {
@@ -23,6 +23,26 @@ const education = [
 ];
 
 const certifications = [
+  {
+    type: "cert",
+    degree: "IBM Db2 TechX Summit",
+    institution: "IBM | GL Bajaj Group of Institutions, Mathura",
+    period: "Oct 2026",
+    gpa: null,
+    description:
+      "Participated in the IBM Db2 TechX Summit, a day of IBM Db2, data and AI, held on 30 October 2026 at GL Bajaj Group of Institutions, Mathura.",
+    subDetails: [
+      { label: "IBM", icon: Shield },
+      { label: "Participation Certificate", icon: Database },
+    ],
+    highlights: ["IBM Db2", "Data", "AI"],
+    icon: Award,
+    accent: "from-emerald-500/15 to-teal-500/5",
+    accentBorder: "border-emerald-400/25",
+    iconBg: "bg-emerald-500/10 border-emerald-400/20",
+    iconColor: "text-emerald-400",
+    badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  },
   {
     type: "cert",
     degree: "Apply AI & Update Your Resume",
@@ -147,8 +167,6 @@ export default function Education() {
           className="mb-14"
         >
           <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
-            <span>// ACADEMIC TIMELINE</span>
-            <span className="text-border">/</span>
             <span className="text-muted-foreground font-normal">DEGREE &amp; CREDENTIALS</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Linkedin, Github, Send, CheckCircle2, Terminal, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Mail, Linkedin, Github, Send, CheckCircle2, ArrowUpRight } from "lucide-react";
 
 export default function Contact() {
   const ref = useRef(null);
@@ -31,8 +31,6 @@ export default function Contact() {
           className="mb-14"
         >
           <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
-            <span>// TRANSMISSION PROTOCOL</span>
-            <span className="text-border">/</span>
             <span className="text-muted-foreground font-normal">DIRECT CHANNELS</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
@@ -63,21 +61,8 @@ export default function Contact() {
                 <span className="text-[11px] text-muted-foreground">node --session active</span>
               </div>
 
-              {/* Console log simulation */}
-              <div className="space-y-2 text-xs mb-6 text-muted-foreground">
-                <p className="text-emerald-400 flex items-center gap-2">
-                  <span className="text-muted-foreground">&gt;</span> [01 Initializing Node] — OK
-                </p>
-                <p className="text-cyan-400 flex items-center gap-2">
-                  <span className="text-muted-foreground">&gt;</span> [02 Verifying Comms] — SECURE
-                </p>
-                <p className="text-foreground flex items-center gap-2">
-                  <span className="text-muted-foreground">&gt;</span> [03 Ready for Transmission]
-                </p>
-              </div>
-
               {/* Verified Comms links */}
-              <div className="space-y-3 pt-3 border-t border-border/40">
+              <div className="space-y-3">
                 {[
                   { icon: Mail, label: "EMAIL", value: "ashutoshgupta16966@gmail.com", href: "mailto:ashutoshgupta16966@gmail.com" },
                   { icon: Linkedin, label: "LINKEDIN", value: "ashutosh-gupta", href: "https://linkedin.com/in/ashutosh-gupta-9a8b07347" },
@@ -105,19 +90,6 @@ export default function Contact() {
                     <ArrowUpRight size={13} className="text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 ))}
-              </div>
-
-              {/* Video Bottom Spec Badges */}
-              <div className="mt-5 pt-4 border-t border-border/40 flex flex-wrap gap-1.5 text-[10px]">
-                <span className="px-2 py-1 rounded bg-secondary/80 border border-border/70 text-muted-foreground">
-                  // System Architecture
-                </span>
-                <span className="px-2 py-1 rounded bg-secondary/80 border border-border/70 text-muted-foreground">
-                  // Full-Stack Engineering
-                </span>
-                <span className="px-2 py-1 rounded bg-secondary/80 border border-border/70 text-muted-foreground">
-                  // AI &amp; ML Solutions
-                </span>
               </div>
             </div>
           </motion.div>
@@ -161,8 +133,7 @@ export default function Contact() {
                 className="rounded-3xl border border-white/10 bg-card/75 backdrop-blur-xl p-7 sm:p-9 space-y-5 shadow-2xl shadow-black/50"
                 data-testid="form-contact"
               >
-                <div className="flex items-center justify-between pb-3 border-b border-border/50 font-mono-tech text-xs text-muted-foreground">
-                  <span className="text-primary font-bold">// SECURE TRANSMISSION DISPATCH</span>
+                <div className="flex items-center justify-end pb-3 border-b border-border/50 font-mono-tech text-xs text-muted-foreground">
                   <span>ENCRYPTED</span>
                 </div>
 

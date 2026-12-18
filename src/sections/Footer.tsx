@@ -8,13 +8,9 @@ export default function Footer() {
   return (
     <footer className="border-t border-border/50 py-10 bg-card/40 backdrop-blur-md relative font-mono-tech text-xs">
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-5">
-        {/* Left: System Status & Copyright */}
+        {/* Left: Copyright */}
         <div className="flex flex-col sm:flex-row items-center gap-3 text-muted-foreground text-center sm:text-left">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11px] font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-indicator" />
-            SYS: OPERATIONAL
-          </div>
-          <span>&copy; {new Date().getFullYear()} Ashutosh Gupta. All Rights Reserved.</span>
+          <span>&copy; {new Date().getFullYear()} Ashutosh Gupta</span>
         </div>
 
         {/* Right: Comms Links + Back to Top */}

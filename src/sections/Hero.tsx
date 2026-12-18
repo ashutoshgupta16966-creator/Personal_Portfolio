@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail, Sparkles, Terminal, Code2, Database } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -21,8 +21,6 @@ export default function Hero() {
           transition={{ duration: 0.5 }}
         >
           <div className="flex items-center gap-3">
-            <span className="text-primary font-bold">// 01 ARCHITECTURE</span>
-            <span className="text-border">|</span>
             <span className="text-muted-foreground hidden sm:inline">CSE B.TECH '29</span>
           </div>
 
@@ -37,29 +35,18 @@ export default function Hero() {
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Big Statement & Intro */}
           <div className="lg:col-span-7 text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="inline-flex items-center gap-2 font-mono-tech text-xs text-muted-foreground uppercase tracking-widest mb-3"
-            >
-              <Terminal size={14} className="text-primary" />
-              HI, I'M ASHUTOSH GUPTA
-            </motion.div>
-
             <motion.h1
               className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.04] mb-6 uppercase tracking-tight text-foreground"
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.15 }}
             >
-              Building{" "}
+              Build The{" "}
               <span className="text-primary drop-shadow-[0_0_24px_hsl(var(--primary)/0.35)]">
-                Scalable
+                Future
               </span>
               <br />
-              <span className="text-foreground">Systems with</span>
-              <br />
+              <span className="text-foreground">with</span>{" "}
               <span className="gradient-text">Code &amp; Data.</span>
             </motion.h1>
 
@@ -82,7 +69,7 @@ export default function Hero() {
               {[
                 { label: "3+ Deployed Projects", color: "text-primary border-primary/30 bg-primary/10" },
                 { label: "5+ Certifications", color: "text-violet-400 border-violet-400/30 bg-violet-500/10" },
-                { label: "Python · React · AI/ML", color: "text-emerald-400 border-emerald-400/30 bg-emerald-500/10" },
+                { label: "Python · SQL", color: "text-emerald-400 border-emerald-400/30 bg-emerald-500/10" },
               ].map(({ label, color }) => (
                 <span
                   key={label}
@@ -208,14 +195,11 @@ export default function Hero() {
 
         {/* Scroll Indicator */}
         <motion.div
-          className="mt-14 pt-6 border-t border-border/30 flex items-center justify-between text-xs font-mono-tech text-muted-foreground"
+          className="mt-14 pt-6 border-t border-border/30 flex items-center justify-end text-xs font-mono-tech text-muted-foreground"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
         >
-          <span className="flex items-center gap-2">
-            <span className="text-primary">//</span> SCROLL TO DEBUG TIMELINE
-          </span>
           <button
             onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
             className="flex items-center gap-1.5 hover:text-foreground transition-colors group"

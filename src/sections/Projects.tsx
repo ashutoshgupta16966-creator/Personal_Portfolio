@@ -1,12 +1,11 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Github, ExternalLink, ArrowUpRight, X, ChevronRight, Gamepad2, BarChart3, Globe, Layers, HelpCircle, Stethoscope, Terminal } from "lucide-react";
+import { Github, ExternalLink, ArrowUpRight, X, ChevronRight, Gamepad2, BarChart3, Globe, Layers, HelpCircle, Stethoscope } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Project {
   id: string;
-  projectNumber: string;
   categoryTag: string;
   title: string;
   tagline: string;
@@ -27,7 +26,6 @@ interface Project {
 const projects: Project[] = [
   {
     id: "campussync",
-    projectNumber: "// 01 PROJECT",
     categoryTag: "Workspace & AI",
     title: "CampusSync — Smart Student Workspace",
     tagline: "Semester Workspace & Student Collaboration Hub",
@@ -59,7 +57,6 @@ const projects: Project[] = [
   },
   {
     id: "rajachess",
-    projectNumber: "// 02 PROJECT",
     categoryTag: "Game Dev & Audio API",
     title: "RajaChess — Multiplayer Chess",
     tagline: "Framework-Free 2P, 3P & 4P Chess Engine",
@@ -93,7 +90,6 @@ const projects: Project[] = [
   },
   {
     id: "smart-bharat",
-    projectNumber: "// 03 PROJECT",
     categoryTag: "Civic Tech & Platform",
     title: "Smart Bharat — Civic Companion",
     tagline: "AI-Powered Civic Issue Tracker & Assistant",
@@ -125,7 +121,6 @@ const projects: Project[] = [
   },
   {
     id: "quizfunnel",
-    projectNumber: "// 04 PROJECT",
     categoryTag: "AI Funnels & Evaluation",
     title: "QuizFunnel — AI-Powered Quiz Platform",
     tagline: "Interactive Quiz Funnels & Assessment System",
@@ -157,7 +152,6 @@ const projects: Project[] = [
   },
   {
     id: "medical-assistant",
-    projectNumber: "// 05 PROJECT",
     categoryTag: "Healthcare AI & Vision",
     title: "Medical Assistant — AI Healthcare Companion",
     tagline: "Gemini Vision Prescription & Health Scanner",
@@ -189,7 +183,6 @@ const projects: Project[] = [
   },
   {
     id: "eda-tool",
-    projectNumber: "// 06 PROJECT",
     categoryTag: "Data Science & Pipeline",
     title: "Exploratory Data Analysis Tool",
     tagline: "Data Cleaning, Feature Engineering & Visualization Pipeline",
@@ -262,7 +255,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <Icon size={22} className={project.accentIcon} />
                 </div>
                 <div>
-                  <div className="font-mono-tech text-xs text-primary font-bold">{project.projectNumber} · {project.categoryTag}</div>
+                  <div className="font-mono-tech text-xs text-primary font-bold">{project.categoryTag}</div>
                   <h2 className="text-xl md:text-2xl font-black text-foreground">{project.title}</h2>
                   <p className="text-xs text-muted-foreground mt-0.5">{project.tagline}</p>
                 </div>
@@ -295,9 +288,6 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Features */}
             <div className="mb-7">
-              <h3 className="text-xs font-mono-tech font-bold uppercase tracking-widest text-primary mb-3">
-                // KEY ARCHITECTURE FEATURES
-              </h3>
               <ul className="space-y-2">
                 {project.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
@@ -311,9 +301,6 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
             {/* Code structure */}
             {project.structure && (
               <div className="mb-7">
-                <h3 className="text-xs font-mono-tech font-bold uppercase tracking-widest text-primary mb-3">
-                  // DIRECTORY STRUCTURE
-                </h3>
                 <div className="rounded-xl border border-border bg-background overflow-hidden font-mono-tech text-xs">
                   {project.structure.map(({ path, desc }, i) => (
                     <div
@@ -434,7 +421,7 @@ export default function Projects() {
       )}
 
       <div className="max-w-6xl mx-auto px-6">
-        {/* Header styled like video's // FEATURED ENGINEERING PROJECTS */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -442,8 +429,6 @@ export default function Projects() {
           className="mb-14"
         >
           <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
-            <span>// FEATURED ENGINEERING PROJECTS</span>
-            <span className="text-border">/</span>
             <span className="text-muted-foreground font-normal">PRODUCTION REPOSITORIES</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
@@ -476,11 +461,9 @@ export default function Projects() {
 
                 <div className="relative p-7 flex flex-col h-full justify-between">
                   <div>
-                    {/* Top bar with Video-inspired technical badges */}
+                    {/* Top bar with technical badges */}
                     <div className="flex items-center justify-between pb-3 mb-4 border-b border-border/50 font-mono-tech text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="text-primary font-bold">{project.projectNumber}</span>
-                        <span className="text-border">|</span>
                         <span className="text-muted-foreground">{project.categoryTag}</span>
                       </div>
                       <span className="px-2 py-0.5 rounded-full bg-secondary/80 border border-border/80 text-[10px] font-bold text-muted-foreground">

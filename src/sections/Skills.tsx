@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { BarChart3, Globe, Wrench, Code2, Cpu, Terminal, ArrowUpRight, Sparkles, Layers } from "lucide-react";
+import { BarChart3, Globe, Wrench, Code2, Database } from "lucide-react";
 import {
   SiPython,
-  SiC,
   SiPandas,
   SiNumpy,
   SiHtml5,
@@ -29,7 +28,7 @@ const categories = [
     badgeBg: "bg-blue-500/10 text-blue-400",
     skills: [
       { name: "Python", icon: SiPython, color: "#3776AB" },
-      { name: "C", icon: SiC, color: "#A8B9CC" },
+      { name: "SQL", icon: Database, color: "#0EA5E9" },
     ],
   },
   {
@@ -80,39 +79,12 @@ const categories = [
   },
 ];
 
-// Flat skill bar data - EXACT 3 items preserved
+// Flat skill bar data
 const topSkills = [
-  { name: "Git / GitHub", level: 80, color: "bg-orange-500" },
+  { name: "Git / GitHub", level: 70, color: "bg-orange-500" },
   { name: "Python", level: 70, color: "bg-blue-500" },
+  { name: "SQL", level: 70, color: "bg-cyan-500" },
   { name: "HTML & CSS", level: 65, color: "bg-emerald-500" },
-];
-
-// Video's "CORE EXECUTION ROOT MAP" Cards
-const rootMaps = [
-  {
-    rootId: "01 ROOT",
-    title: "Frontend & Web Architecture",
-    description: "Developing responsive, interactive web applications using React, Tailwind CSS, and modern JavaScript with micro-interactions and smooth performance.",
-    tag: "UI / UX & SPAs",
-    border: "border-blue-500/30",
-    badge: "bg-blue-500/10 text-blue-400",
-  },
-  {
-    rootId: "02 ROOT",
-    title: "Data Analytics & Python Pipelines",
-    description: "Automated data ingestion, cleansing, feature aggregation, exploratory analysis, and statistical visualization using Python, Pandas, and NumPy.",
-    tag: "ETL & Analytics",
-    border: "border-emerald-500/30",
-    badge: "bg-emerald-500/10 text-emerald-400",
-  },
-  {
-    rootId: "03 ROOT",
-    title: "AI, Gemini Vision & Cloud Systems",
-    description: "Integrating intelligent models, multimodal vision workflows (Gemini Vision), Node.js backend endpoints, and deployment on modern cloud platforms.",
-    tag: "AI & Full-Stack",
-    border: "border-violet-500/30",
-    badge: "bg-violet-500/10 text-violet-400",
-  },
 ];
 
 export default function Skills() {
@@ -125,7 +97,7 @@ export default function Skills() {
   return (
     <section id="skills" className="py-24 relative" ref={ref}>
       <div className="max-w-6xl mx-auto px-6">
-        {/* Header matching video // TECHNICAL SKILLS */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -133,8 +105,6 @@ export default function Skills() {
           className="mb-14"
         >
           <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
-            <span>// TECHNICAL SKILLS</span>
-            <span className="text-border">/</span>
             <span className="text-muted-foreground font-normal">TOOLKIT &amp; CAPABILITIES</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
@@ -177,42 +147,6 @@ export default function Skills() {
             ))}
           </div>
         </motion.div>
-
-        {/* Video Frame 00:06: CORE EXECUTION ROOT MAP */}
-        <div className="mb-16">
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-muted-foreground uppercase tracking-widest mb-6">
-            <span className="text-primary font-bold">// CORE EXECUTION ROOT MAP</span>
-            <span className="text-border">/</span>
-            <span>DOMAIN FOCUS</span>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {rootMaps.map((item, i) => (
-              <motion.div
-                key={item.rootId}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.55, delay: 0.15 + i * 0.1 }}
-                className={`rounded-2xl border ${item.border} bg-card/70 backdrop-blur-md p-6 hover:-translate-y-1 hover:shadow-xl transition-all duration-300 relative overflow-hidden`}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono-tech text-xs font-bold text-muted-foreground">
-                    {item.rootId}
-                  </span>
-                  <span className={`px-2.5 py-1 rounded-md text-[11px] font-mono-tech font-bold ${item.badge}`}>
-                    {item.tag}
-                  </span>
-                </div>
-                <h3 className="text-lg font-black text-foreground mb-3 leading-snug">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {item.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
 
         {/* Proficiency Bars + Interactive Category Tabs */}
         <div className="grid lg:grid-cols-5 gap-8 mb-12">

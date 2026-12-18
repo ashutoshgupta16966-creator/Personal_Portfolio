@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Code2, Coffee, Globe, Rocket, Terminal, Cpu, Database, Layers } from "lucide-react";
+import { Code2, Coffee, Globe, Rocket } from "lucide-react";
 
 const highlights = [
   { icon: Code2, label: "B.Tech CSE", sub: "Computer Science & Engg." },
@@ -17,7 +17,7 @@ export default function About() {
   return (
     <section id="about" className="py-24 relative" ref={ref}>
       <div className="max-w-6xl mx-auto px-6">
-        {/* Section Header with Video's // 0.1 TECH PROFILE tag */}
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -25,8 +25,6 @@ export default function About() {
           className="mb-12"
         >
           <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
-            <span>// 0.1 TECH PROFILE</span>
-            <span className="text-border">/</span>
             <span className="text-muted-foreground font-normal">ABOUT DEVELOPER</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
@@ -64,12 +62,9 @@ export default function About() {
               </div>
             </div>
 
-            {/* Right: Technical Bio & Pillars */}
+            {/* Right: Technical Bio */}
             <div className="lg:col-span-8 flex flex-col justify-between">
               <div>
-                <div className="font-mono-tech text-xs text-muted-foreground uppercase tracking-widest mb-1">
-                  // VERIFIED IDENTITY
-                </div>
                 <h3 className="text-2xl sm:text-3xl font-black text-foreground mb-4">
                   Hello, I'm <span className="gradient-text">Ashutosh Gupta</span>
                 </h3>
@@ -80,33 +75,6 @@ export default function About() {
                 <p className="text-sm text-muted-foreground leading-relaxed mb-6">
                   I focus on building analytical pipelines, data visualizations, and deploying functional web applications. From cleaning messy datasets to crafting dashboards that surface real patterns, I enjoy every step of the data journey.
                 </p>
-
-                {/* Video-style Capability Pills */}
-                <div className="grid sm:grid-cols-3 gap-3 mb-6 font-mono-tech text-xs">
-                  <div className="p-3.5 rounded-xl border border-primary/20 bg-primary/5 hover:border-primary/40 transition-colors">
-                    <div className="flex items-center gap-2 text-primary font-bold mb-1">
-                      <Layers size={14} />
-                      Full-Stack
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">React, Node.js &amp; Modern Web</div>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl border border-violet-400/20 bg-violet-500/5 hover:border-violet-400/40 transition-colors">
-                    <div className="flex items-center gap-2 text-violet-400 font-bold mb-1">
-                      <Database size={14} />
-                      Data Analytics
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">Python, Pandas &amp; Pipelines</div>
-                  </div>
-
-                  <div className="p-3.5 rounded-xl border border-emerald-400/20 bg-emerald-500/5 hover:border-emerald-400/40 transition-colors">
-                    <div className="flex items-center gap-2 text-emerald-400 font-bold mb-1">
-                      <Cpu size={14} />
-                      Intelligent AI
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">Gemini API &amp; Smart Agents</div>
-                  </div>
-                </div>
               </div>
 
               <div className="pt-3 border-t border-border/40 flex items-center justify-between">
