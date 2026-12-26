@@ -30,6 +30,56 @@ Welcome to the source code repository for my personal developer portfolio! This 
 
 ---
 
+## 📁 Project Structure
+
+```text
+Personal_Portfolio/
+├── frontend/          # React + TypeScript + Vite portfolio app
+│   ├── public/        # Static assets (profile photo, favicon, opengraph, robots.txt)
+│   ├── src/           # Components, sections, hooks, styles
+│   ├── components.json
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
+├── backend/           # Reserved for future backend / API services (currently none)
+├── .replit-artifact/  # Deployment artifact config
+├── .gitignore
+├── package.json       # Root convenience scripts forwarding to frontend/
+└── README.md
+```
+
+---
+
+## 💻 Local Development & Deployment
+
+From the repository root:
+
+```bash
+npm run install:frontend
+npm run dev
+npm run typecheck
+npm run build
+npm run serve
+```
+
+Or directly inside `frontend/`:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+npm run build
+```
+
+For **Render Static Site** deployment:
+- **Root Directory:** `frontend`
+- **Build Command:** `npm ci && npm run build`
+- **Publish Directory:** `dist`
+
+*(Alternatively, with Root Directory empty: Build Command `npm --prefix frontend ci && npm --prefix frontend run build`, Publish Directory `frontend/dist`.)*
+
 ---
 
 ## 👤 Author
