@@ -60,17 +60,17 @@ const certificates: CertEntry[] = [
     tags: ["Generative AI", "TCS iON", "AI for All"],
   },
   {
-    id: "devengers-promptwars",
-    title: "PromptWars × Global Prompt Challenge",
-    subtitle: "Certificate of Appreciation",
-    issuer: "Devengers · Google for Developers (Build with AI)",
-    date: "7 Jul 2026",
-    kind: "Appreciation",
+    id: "edvicon-summer-internship-genai",
+    title: "Summer Internship Program – Generative AI",
+    subtitle: "Certificate of Completion",
+    issuer: "Edvicon EdTech Pvt. Ltd. · GL Bajaj Group of Institutions, Mathura",
+    date: "01–06 Jun 2026",
+    kind: "Certification",
     description:
-      "Participated in Devengers PromptWars 2026, an AI Prompt Engineering Hackathon bringing together 1,500+ participants to solve real-world challenges using Generative AI.",
-    image: "/certificates/promptwars-hackathon-certificate.png",
-    pdf: "/certificates/PromptWars _ Hackathon Certificate.pdf",
-    tags: ["Prompt Engineering", "Hackathon", "Generative AI"],
+      "Recipient: Ashutosh Gupta (GL Bajaj Group of Institutions, Mathura). Completed the summer internship program \"Generative AI\", demonstrating proficiency in AI Agents, Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), Multi-Agent Systems, and Intelligent Automation. Signatories: Supriya Mittal (Director, Edvicon EdTech Pvt. Ltd.) and Dr. Santosh Chaurasia (Co-ordinator, GL Bajaj Group of Institutions).",
+    image: "/certificates/summer-internship-generative-ai.png",
+    pdf: "/certificates/Summer_Internship_Program_Generative_AI.pdf",
+    tags: ["Generative AI", "AI Agents", "LLMs", "RAG", "Multi-Agent Systems", "Intelligent Automation"],
   },
 ];
 
