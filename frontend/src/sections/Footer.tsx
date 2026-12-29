@@ -6,7 +6,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-border/50 py-10 bg-card/40 backdrop-blur-md relative font-mono-tech text-xs">
+    <footer className="border-t border-[var(--bright-silver-border)] py-10 bg-card/40 backdrop-blur-md relative font-mono-tech text-xs">
+      <div className="absolute top-0 inset-x-0 h-px specular-top-emerald pointer-events-none opacity-60" aria-hidden="true" />
       <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-5">
         {/* Left: Copyright */}
         <div className="flex flex-col sm:flex-row items-center gap-3 text-muted-foreground text-center sm:text-left">
@@ -26,7 +27,7 @@ export default function Footer() {
               target={href.startsWith("mailto:") ? undefined : "_blank"}
               rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
               data-testid={`link-footer-${label.toLowerCase()}`}
-              className="w-8 h-8 rounded-lg bg-[var(--elevated)] border border-[var(--border-silver)] flex items-center justify-center text-muted-foreground hover:text-[var(--gold-text)] hover:border-[var(--border-gold)] transition-colors"
+              className="w-8 h-8 rounded-lg bg-[var(--elevated)] border border-[var(--bright-silver-border)] flex items-center justify-center text-muted-foreground hover:text-[var(--cyan)] hover:border-[var(--cyan-border)] transition-colors"
               aria-label={label}
             >
               <Icon size={14} />
@@ -35,7 +36,7 @@ export default function Footer() {
 
           <button
             onClick={scrollToTop}
-            className="w-8 h-8 rounded-lg bg-[var(--elevated)] border border-[var(--border-silver)] flex items-center justify-center text-muted-foreground hover:text-[var(--gold-text)] hover:border-[var(--border-gold)] transition-colors ml-2"
+            className="w-8 h-8 rounded-lg bg-[var(--elevated)] border border-[var(--bright-silver-border)] flex items-center justify-center text-muted-foreground hover:text-[var(--emerald-accent)] hover:border-[var(--emerald-border)] transition-colors ml-2"
             aria-label="Back to top"
             title="Return to top"
           >

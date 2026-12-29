@@ -98,6 +98,24 @@
   --specular-line: rgba(255, 255, 255, 0.92);
   --sheen-color: rgba(212, 175, 55, 0.14);
 
+  /* Lower-section vibrant metallic accents (WCAG AA on light surfaces) */
+  --cyan: #0E7490;                  /* 4.91:1 on #F6F5F1, 4.58:1 on #EFEDE7 */
+  --cyan-border: rgba(14, 116, 144, 0.28);
+  --cyan-soft: rgba(14, 116, 144, 0.08);
+  --bright-silver: #475569;         /* 6.47:1 on #EFEDE7 */
+  --bright-silver-border: rgba(71, 85, 105, 0.24);
+  --sapphire: #1D4ED8;              /* 6.14:1 on #F6F5F1, 5.72:1 on #EFEDE7 */
+  --sapphire-border: rgba(29, 78, 216, 0.26);
+  --sapphire-soft: rgba(29, 78, 216, 0.07);
+  --ice-platinum: #334155;          /* 8.84:1 on #EFEDE7 */
+  --ice-platinum-border: rgba(51, 65, 85, 0.24);
+  --emerald-accent: #047857;        /* 5.03:1 on #F6F5F1, 4.68:1 on #EFEDE7 */
+  --emerald-border: rgba(4, 120, 87, 0.28);
+  --emerald-soft: rgba(4, 120, 87, 0.08);
+  --emerald-ink: #FFFFFF;           /* 5.48:1 on #047857 */
+  --platinum-ink: #FFFFFF;          /* 10.35:1 on #334155 */
+  --cool-sheen: rgba(14, 116, 144, 0.14);
+
   /* Core HSL semantic tokens mapped directly to Pearl/Antique Gold/Steel Silver */
   --background: 48 22% 95%;         /* #F6F5F1 */
   --foreground: 240 9% 9%;          /* #141418 */
@@ -180,6 +198,24 @@
   --border-silver: rgba(197, 204, 214, 0.18);
   --specular-line: rgba(243, 217, 139, 0.34);
   --sheen-color: rgba(243, 217, 139, 0.13);
+
+  /* Lower-section vibrant metallic accents (WCAG AA on dark surfaces) */
+  --cyan: #22D3EE;                  /* 10.87:1 on #0B0B0F, 9.56:1 on #1A1A23 */
+  --cyan-border: rgba(34, 211, 238, 0.30);
+  --cyan-soft: rgba(34, 211, 238, 0.10);
+  --bright-silver: #E2E8F0;         /* 14.01:1 on #1A1A23 */
+  --bright-silver-border: rgba(226, 232, 240, 0.22);
+  --sapphire: #60A5FA;              /* 6.79:1 on #1A1A23 */
+  --sapphire-border: rgba(96, 165, 250, 0.30);
+  --sapphire-soft: rgba(96, 165, 250, 0.10);
+  --ice-platinum: #DCE3EE;          /* 13.38:1 on #1A1A23 */
+  --ice-platinum-border: rgba(220, 227, 238, 0.26);
+  --emerald-accent: #34D399;        /* 8.98:1 on #1A1A23 */
+  --emerald-border: rgba(52, 211, 153, 0.30);
+  --emerald-soft: rgba(52, 211, 153, 0.10);
+  --emerald-ink: #0B0B0F;           /* 10.22:1 on #34D399 */
+  --platinum-ink: #0B0B0F;          /* 15.22:1 on #DCE3EE */
+  --cool-sheen: rgba(34, 211, 238, 0.14);
 
   /* Core HSL semantic tokens mapped directly to Obsidian/Champagne Gold/Platinum Silver */
   --background: 240 15% 5%;         /* #0B0B0F */
@@ -475,6 +511,160 @@
     );
   }
 
+  /* ── Lower-Section Vibrant Metallic Accents (Skills, Journey, Certified, Contact) ── */
+  .metallic-card-cyan {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(165deg, var(--surface) 0%, var(--elevated) 100%) padding-box,
+      linear-gradient(140deg, var(--cyan-border) 0%, var(--bright-silver-border) 50%, var(--cyan-border) 100%) border-box;
+    box-shadow:
+      inset 0 1px 0 var(--specular-line),
+      0 14px 36px -16px rgba(14, 116, 144, 0.16);
+  }
+
+  .dark .metallic-card-cyan {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(165deg, #171B24 0%, #12141C 100%) padding-box,
+      linear-gradient(140deg, rgba(34, 211, 238, 0.34) 0%, rgba(226, 232, 240, 0.2) 50%, rgba(34, 211, 238, 0.26) 100%) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(226, 232, 240, 0.14),
+      0 22px 54px -16px rgba(0, 0, 0, 0.78);
+  }
+
+  .metallic-card-sapphire {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(165deg, var(--surface) 0%, var(--elevated) 100%) padding-box,
+      linear-gradient(140deg, var(--sapphire-border) 0%, var(--cyan-border) 55%, var(--bright-silver-border) 100%) border-box;
+    box-shadow:
+      inset 0 1px 0 var(--specular-line),
+      0 14px 36px -16px rgba(29, 78, 216, 0.14);
+  }
+
+  .dark .metallic-card-sapphire {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(165deg, #161A26 0%, #12141C 100%) padding-box,
+      linear-gradient(140deg, rgba(96, 165, 250, 0.36) 0%, rgba(34, 211, 238, 0.24) 55%, rgba(220, 227, 238, 0.18) 100%) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(220, 227, 238, 0.14),
+      0 22px 54px -16px rgba(0, 0, 0, 0.78);
+  }
+
+  .metallic-card-emerald {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(165deg, var(--surface) 0%, var(--elevated) 100%) padding-box,
+      linear-gradient(140deg, var(--emerald-border) 0%, var(--cyan-border) 52%, var(--bright-silver-border) 100%) border-box;
+    box-shadow:
+      inset 0 1px 0 var(--specular-line),
+      0 14px 36px -16px rgba(4, 120, 87, 0.14);
+  }
+
+  .dark .metallic-card-emerald {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(165deg, #131C1E 0%, #12141C 100%) padding-box,
+      linear-gradient(140deg, rgba(52, 211, 153, 0.34) 0%, rgba(34, 211, 238, 0.22) 52%, rgba(226, 232, 240, 0.18) 100%) border-box;
+    box-shadow:
+      inset 0 1px 0 rgba(226, 232, 240, 0.14),
+      0 22px 54px -16px rgba(0, 0, 0, 0.78);
+  }
+
+  .metallic-btn-emerald {
+    background: linear-gradient(160deg, #059669 0%, #047857 62%, #065F46 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 6px 20px -6px rgba(4, 120, 87, 0.42);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.22s ease;
+  }
+
+  .metallic-btn-emerald:hover {
+    filter: brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      0 10px 26px -6px rgba(4, 120, 87, 0.55);
+  }
+
+  .dark .metallic-btn-emerald {
+    background: linear-gradient(160deg, #6EE7B7 0%, #34D399 52%, #10B981 100%);
+    color: #0B0B0F;
+    border: 1px solid rgba(110, 231, 183, 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(236, 253, 245, 0.6),
+      0 8px 24px -8px rgba(52, 211, 153, 0.42);
+  }
+
+  .metallic-btn-platinum {
+    background: linear-gradient(160deg, #475569 0%, #334155 60%, #1E293B 100%);
+    color: #FFFFFF;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 6px 20px -6px rgba(51, 65, 85, 0.4);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.22s ease;
+  }
+
+  .metallic-btn-platinum:hover {
+    filter: brightness(1.08);
+  }
+
+  .dark .metallic-btn-platinum {
+    background: linear-gradient(160deg, #F1F5F9 0%, #DCE3EE 52%, #B8C4D4 100%);
+    color: #0B0B0F;
+    border: 1px solid rgba(241, 245, 249, 0.72);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 8px 24px -8px rgba(220, 227, 238, 0.32);
+  }
+
+  .specular-top-cyan {
+    background: linear-gradient(90deg, transparent 0%, var(--bright-silver-border) 22%, var(--cyan) 50%, var(--bright-silver-border) 78%, transparent 100%);
+  }
+
+  .specular-top-blue {
+    background: linear-gradient(90deg, transparent 0%, var(--sapphire-border) 24%, var(--cyan) 52%, var(--bright-silver-border) 80%, transparent 100%);
+  }
+
+  .specular-top-emerald {
+    background: linear-gradient(90deg, transparent 0%, var(--cyan-border) 20%, var(--emerald-accent) 50%, var(--bright-silver-border) 80%, transparent 100%);
+  }
+
+  .metallic-sheen.metallic-sheen-cool::after {
+    background: linear-gradient(
+      110deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.04) 35%,
+      var(--cool-sheen) 50%,
+      rgba(255, 255, 255, 0.04) 65%,
+      transparent 100%
+    );
+  }
+
+  .pulse-indicator-emerald {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+    animation: pulse-ring-emerald 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-ring-emerald {
+    0% {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    }
+  }
+
   /* Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -482,8 +672,11 @@
     }
     .metallic-sheen::after,
     .pulse-indicator,
+    .pulse-indicator-emerald,
     .metallic-btn,
-    .metallic-btn-silver {
+    .metallic-btn-silver,
+    .metallic-btn-emerald,
+    .metallic-btn-platinum {
       animation: none !important;
       transition-duration: 0.01ms !important;
     }

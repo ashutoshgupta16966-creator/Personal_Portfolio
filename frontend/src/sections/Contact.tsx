@@ -30,8 +30,9 @@ export default function Contact() {
           transition={{ duration: 0.45 }}
           className="mb-14"
         >
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
-            <span className="text-muted-foreground font-normal">DIRECT CHANNELS</span>
+          <div className="flex items-center gap-2 font-mono-tech text-xs text-[var(--emerald-accent)] font-bold uppercase tracking-widest mb-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--emerald-accent)] pulse-indicator-emerald" aria-hidden="true" />
+            <span>DIRECT CHANNELS</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
             Let's Build Something <span className="gradient-text">Exceptional.</span>
@@ -50,16 +51,19 @@ export default function Contact() {
             className="lg:col-span-5 space-y-6"
           >
             {/* Terminal Window Card */}
-            <div className="relative rounded-3xl metallic-card p-6 overflow-hidden font-mono-tech">
-              <div className="absolute top-0 inset-x-0 h-px specular-top-rule pointer-events-none" />
+            <div className="relative rounded-3xl metallic-card-emerald p-6 overflow-hidden font-mono-tech">
+              <div className="absolute top-0 inset-x-0 h-px specular-top-emerald pointer-events-none" />
               {/* Window Controls */}
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--border-silver)] text-xs text-muted-foreground">
+              <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--bright-silver-border)] text-xs text-muted-foreground">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--gold)] opacity-85" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--silver)] opacity-80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-border" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--emerald-accent)] opacity-85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--cyan)] opacity-80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--bright-silver)] opacity-70" />
                 </div>
-                <span className="text-[11px] text-muted-foreground">node --session active</span>
+                <span className="text-[11px] text-muted-foreground inline-flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--emerald-accent)] pulse-indicator-emerald" aria-hidden="true" />
+                  <span className="text-[var(--emerald-accent)] font-semibold">OPEN TO OPPORTUNITIES</span>
+                </span>
               </div>
 
               {/* Verified Comms links */}
@@ -75,20 +79,20 @@ export default function Contact() {
                     target={href.startsWith("mailto:") ? undefined : "_blank"}
                     rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                     data-testid={`link-contact-${label.toLowerCase()}`}
-                    className="flex items-center justify-between p-3 rounded-xl bg-[var(--elevated)] border border-[var(--border-silver)] hover:border-[var(--border-gold)] transition-colors group"
+                    className="flex items-center justify-between p-3 rounded-xl bg-[var(--elevated)] border border-[var(--bright-silver-border)] hover:border-[var(--cyan-border)] hover:bg-[var(--cyan-soft)]/40 transition-colors group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-primary/10 border border-[var(--border-gold)] flex items-center justify-center text-[var(--gold-text)] group-hover:scale-105 transition-transform">
+                      <div className="w-8 h-8 rounded-lg bg-[var(--cyan-soft)] border border-[var(--cyan-border)] flex items-center justify-center text-[var(--cyan)] group-hover:scale-105 transition-transform">
                         <Icon size={14} />
                       </div>
                       <div>
                         <div className="text-[10px] text-muted-foreground uppercase">{label}</div>
-                        <div className="text-xs font-bold text-foreground group-hover:text-[var(--gold-text)] transition-colors truncate max-w-[200px] sm:max-w-none">
+                        <div className="text-xs font-bold text-foreground group-hover:text-[var(--cyan)] transition-colors truncate max-w-[200px] sm:max-w-none">
                           {value}
                         </div>
                       </div>
                     </div>
-                    <ArrowUpRight size={13} className="text-muted-foreground group-hover:text-[var(--gold-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight size={13} className="text-muted-foreground group-hover:text-[var(--cyan)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 ))}
               </div>
@@ -107,11 +111,12 @@ export default function Contact() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4 }}
-                className="rounded-3xl metallic-card p-10 text-center font-mono-tech"
+                className="rounded-3xl metallic-card-emerald p-10 text-center font-mono-tech relative overflow-hidden"
                 data-testid="div-success-message"
               >
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-[var(--border-gold)] flex items-center justify-center mx-auto mb-5">
-                  <CheckCircle2 size={30} className="text-[var(--gold-text)]" />
+                <div className="absolute top-0 inset-x-0 h-px specular-top-emerald pointer-events-none" />
+                <div className="w-16 h-16 rounded-2xl bg-[var(--emerald-soft)] border border-[var(--emerald-border)] flex items-center justify-center mx-auto mb-5">
+                  <CheckCircle2 size={30} className="text-[var(--emerald-accent)]" />
                 </div>
                 <h3 className="font-bold text-xl text-foreground mb-2">[TRANSMISSION RECEIVED]</h3>
                 <p className="text-muted-foreground text-sm max-w-md mx-auto mb-6">
@@ -123,7 +128,7 @@ export default function Contact() {
                     setForm({ name: "", email: "", message: "" });
                   }}
                   data-testid="button-send-another"
-                  className="px-5 py-2.5 rounded-xl border border-border bg-secondary hover:bg-secondary/80 text-xs font-bold uppercase tracking-wider text-foreground transition-all"
+                  className="px-5 py-2.5 rounded-xl border border-[var(--bright-silver-border)] bg-secondary hover:border-[var(--cyan-border)] hover:text-[var(--cyan)] text-xs font-bold uppercase tracking-wider text-foreground transition-colors"
                 >
                   &larr; Dispatch Another Payload
                 </button>
@@ -131,11 +136,15 @@ export default function Contact() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="relative rounded-3xl metallic-card p-7 sm:p-9 space-y-5 overflow-hidden"
+                className="relative rounded-3xl metallic-card-emerald p-7 sm:p-9 space-y-5 overflow-hidden"
                 data-testid="form-contact"
               >
-                <div className="absolute top-0 inset-x-0 h-px specular-top-rule pointer-events-none" />
-                <div className="flex items-center justify-end pb-3 border-b border-[var(--border-silver)] font-mono-tech text-xs text-muted-foreground">
+                <div className="absolute top-0 inset-x-0 h-px specular-top-emerald pointer-events-none" />
+                <div className="flex items-center justify-between pb-3 border-b border-[var(--bright-silver-border)] font-mono-tech text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--emerald-accent)]" aria-hidden="true" />
+                    <span className="text-[var(--emerald-accent)] font-semibold">OPEN TO OPPORTUNITIES</span>
+                  </span>
                   <span>ENCRYPTED</span>
                 </div>
 
@@ -152,7 +161,7 @@ export default function Contact() {
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       data-testid="input-contact-name"
                       placeholder="e.g. John Doe"
-                      className="w-full rounded-xl border border-border/80 bg-secondary/50 px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all font-sans"
+                      className="w-full rounded-xl border border-border/80 bg-secondary/50 px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-[var(--cyan)]/30 focus:border-[var(--cyan)]/50 transition-[border-color,box-shadow,background-color] font-sans"
                     />
                   </div>
                   <div>
@@ -167,7 +176,7 @@ export default function Contact() {
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       data-testid="input-contact-email"
                       placeholder="e.g. john@organization.com"
-                      className="w-full rounded-xl border border-border/80 bg-secondary/50 px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all font-sans"
+                      className="w-full rounded-xl border border-border/80 bg-secondary/50 px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-[var(--cyan)]/30 focus:border-[var(--cyan)]/50 transition-[border-color,box-shadow,background-color] font-sans"
                     />
                   </div>
                 </div>
@@ -184,7 +193,7 @@ export default function Contact() {
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     data-testid="textarea-contact-message"
                     placeholder="Briefly describe project requirements, opportunities, or mission scope..."
-                    className="w-full rounded-xl border border-border/80 bg-secondary/50 px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all resize-none font-sans"
+                    className="w-full rounded-xl border border-border/80 bg-secondary/50 px-4 py-3 text-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-[var(--cyan)]/30 focus:border-[var(--cyan)]/50 transition-[border-color,box-shadow,background-color] resize-none font-sans"
                   />
                 </div>
 
@@ -192,7 +201,7 @@ export default function Contact() {
                   type="submit"
                   disabled={loading}
                   data-testid="button-submit-contact"
-                  className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-mono-tech font-bold text-xs uppercase tracking-wider metallic-btn disabled:opacity-60 hover:-translate-y-0.5 active:scale-[0.98]"
+                  className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-mono-tech font-bold text-xs uppercase tracking-wider metallic-btn-emerald disabled:opacity-60 hover:-translate-y-0.5 active:scale-[0.98]"
                 >
                   {loading ? (
                     <span className="inline-block w-4 h-4 border-2 border-primary-foreground/40 border-t-primary-foreground rounded-full animate-spin" />

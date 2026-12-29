@@ -263,8 +263,8 @@ export default function Hero() {
                 <div className="absolute top-0 inset-x-0 h-px specular-top-rule pointer-events-none" />
                 <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-background/50 border border-[var(--border-silver)]">
                   <img
-                    src="/assets/profile.jpeg"
-                    alt="Ashutosh Gupta"
+                    src="/assets/hero-portrait.jpg"
+                    alt="Ashutosh Gupta portrait in a dark blue shirt surrounded by glowing sky-blue, purple, and pink light ribbons"
                     className="w-full h-full object-cover object-top filter contrast-[1.04] hover:scale-105 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent opacity-80" />

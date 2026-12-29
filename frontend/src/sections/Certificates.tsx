@@ -289,12 +289,18 @@ export default function Certificates() {
         >
           {/* Subtle orbit guide & ambient glow matching theme */}
           <div
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-border/40 pointer-events-none"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--ice-platinum-border)] pointer-events-none"
             style={{ width: `${Math.min(dims.radiusX * 2.25, 820)}px`, height: `${dims.cardH * 0.42}px` }}
             aria-hidden="true"
           />
           <div
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[56%] h-[58%] rounded-full bg-primary/10 blur-[90px] pointer-events-none"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[58%] h-[60%] rounded-full pointer-events-none"
+            style={{ background: "radial-gradient(ellipse at center, var(--cyan-soft) 0%, transparent 45%, rgba(52,211,153,0.06) 70%, transparent 100%)", filter: "blur(70px)" }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--emerald-border)] pointer-events-none"
+            style={{ width: `${Math.min(dims.radiusX * 1.45, 520)}px`, height: `${dims.cardH * 0.28}px`, opacity: 0.55 }}
             aria-hidden="true"
           />
 
@@ -346,10 +352,10 @@ export default function Certificates() {
                       });
                     }
                   }}
-                  className={`group absolute rounded-2xl overflow-hidden border bg-white text-left focus-visible:outline-2 focus-visible:outline-primary ${
+                  className={`group absolute rounded-2xl overflow-hidden border bg-white text-left focus-visible:outline-2 focus-visible:outline-[var(--cyan)] ${
                     isFront
-                      ? "border-primary/50 shadow-[0_24px_56px_-12px_rgba(0,0,0,0.45)]"
-                      : "border-border/70 shadow-[0_14px_32px_-12px_rgba(0,0,0,0.3)]"
+                      ? "border-[var(--ice-platinum)] shadow-[0_24px_56px_-12px_rgba(0,0,0,0.45)] ring-1 ring-[var(--cyan-border)]"
+                      : "border-[var(--bright-silver-border)] shadow-[0_14px_32px_-12px_rgba(0,0,0,0.3)]"
                   }`}
                   style={{
                     width: `${dims.cardW}px`,
@@ -375,7 +381,7 @@ export default function Certificates() {
                   />
                   {/* Subtle hover affordance without blocking logos/text at rest */}
                   <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-200 flex items-end justify-end p-2.5">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-primary-foreground text-[10px] font-mono-tech font-bold shadow-md">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--ice-platinum)] text-[var(--platinum-ink)] text-[10px] font-mono-tech font-bold shadow-md">
                       <Maximize2 size={10} />
                       Inspect
                     </span>
@@ -387,8 +393,8 @@ export default function Certificates() {
 
           {/* Ground reflection */}
           <div
-            className="absolute bottom-2 left-1/2 -translate-x-1/2 h-8 rounded-full bg-primary/12 blur-2xl pointer-events-none"
-            style={{ width: `${Math.min(dims.radiusX * 1.9, 580)}px` }}
+            className="absolute bottom-2 left-1/2 -translate-x-1/2 h-8 rounded-full blur-2xl pointer-events-none"
+            style={{ width: `${Math.min(dims.radiusX * 1.9, 580)}px`, background: "linear-gradient(90deg, transparent, var(--cyan-soft), rgba(52,211,153,0.12), transparent)" }}
             aria-hidden="true"
           />
         </div>
@@ -397,11 +403,11 @@ export default function Certificates() {
         <div className="mt-5 flex flex-col items-center gap-4">
           <div className="text-center max-w-xl px-2">
             <p className="font-mono-tech text-xs text-muted-foreground tabular-nums mb-1">
-              <span className="text-[var(--gold-text)] font-bold">{String(frontIndex + 1).padStart(2, "0")}</span>
+              <span className="text-[var(--cyan)] font-bold">{String(frontIndex + 1).padStart(2, "0")}</span>
               <span className="mx-1.5 text-border">/</span>
               <span>{String(certificates.length).padStart(2, "0")}</span>
               <span className="mx-2 text-border">|</span>
-              <span>{certificates[frontIndex].kind}</span>
+              <span className="text-[var(--ice-platinum)]">{certificates[frontIndex].kind}</span>
               <span className="mx-2 text-border">|</span>
               <span>{certificates[frontIndex].date}</span>
             </p>
@@ -418,7 +424,7 @@ export default function Certificates() {
               type="button"
               onClick={() => stepBy(-1)}
               aria-label="Previous certificate"
-              className="w-10 h-10 rounded-full border border-border/80 bg-card/80 backdrop-blur-md text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors inline-flex items-center justify-center"
+              className="w-10 h-10 rounded-full border border-[var(--bright-silver-border)] bg-card/80 backdrop-blur-md text-muted-foreground hover:text-[var(--cyan)] hover:border-[var(--cyan-border)] transition-colors inline-flex items-center justify-center"
             >
               <ChevronLeft size={18} />
             </button>
@@ -426,7 +432,7 @@ export default function Certificates() {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused || reduce ? "Play rotation" : "Pause rotation"}
-              className="px-4 h-10 rounded-full border border-border/80 bg-card/80 backdrop-blur-md text-xs font-semibold text-foreground hover:text-primary hover:border-primary/50 transition-colors inline-flex items-center gap-2"
+              className="px-4 h-10 rounded-full border border-[var(--bright-silver-border)] bg-card/80 backdrop-blur-md text-xs font-semibold text-foreground hover:text-[var(--cyan)] hover:border-[var(--cyan-border)] transition-colors inline-flex items-center gap-2"
             >
               {paused || reduce ? <Play size={14} /> : <Pause size={14} />}
               <span>{paused || reduce ? "Play" : "Pause"}</span>
@@ -434,7 +440,7 @@ export default function Certificates() {
             <button
               type="button"
               onClick={() => setActiveIndex(frontIndex)}
-              className="px-4 h-10 rounded-full bg-primary text-primary-foreground text-xs font-bold hover:opacity-90 transition-opacity inline-flex items-center gap-1.5"
+              className="px-4 h-10 rounded-full metallic-btn-platinum text-xs font-bold hover:brightness-110 transition-[filter] inline-flex items-center gap-1.5"
             >
               <Maximize2 size={13} />
               Open PDF
@@ -443,7 +449,7 @@ export default function Certificates() {
               type="button"
               onClick={() => stepBy(1)}
               aria-label="Next certificate"
-              className="w-10 h-10 rounded-full border border-border/80 bg-card/80 backdrop-blur-md text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors inline-flex items-center justify-center"
+              className="w-10 h-10 rounded-full border border-[var(--bright-silver-border)] bg-card/80 backdrop-blur-md text-muted-foreground hover:text-[var(--cyan)] hover:border-[var(--cyan-border)] transition-colors inline-flex items-center justify-center"
             >
               <ChevronRight size={18} />
             </button>
@@ -479,7 +485,7 @@ export default function Certificates() {
             >
               <div className="flex items-start justify-between gap-4 p-4 sm:p-5 border-b border-border/70">
                 <div className="min-w-0">
-                  <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--gold-text)] font-semibold mb-1">
+                  <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--cyan)] font-semibold mb-1">
                     {activeCert.kind}
                   </p>
                   <h3 id="cert-modal-title" className="text-lg sm:text-xl font-black text-foreground text-balance">
@@ -493,7 +499,7 @@ export default function Certificates() {
                   ref={closeBtnRef}
                   type="button"
                   onClick={() => setActiveIndex(null)}
-                  className="w-9 h-9 rounded-full border border-border/80 bg-secondary/70 text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors inline-flex items-center justify-center shrink-0"
+                  className="w-9 h-9 rounded-full border border-[var(--bright-silver-border)] bg-secondary/70 text-muted-foreground hover:text-[var(--cyan)] hover:border-[var(--cyan-border)] transition-colors inline-flex items-center justify-center shrink-0"
                   aria-label="Close modal"
                 >
                   <X size={17} />
@@ -532,14 +538,14 @@ export default function Certificates() {
                     href={encodeURI(activeCert.pdf)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-mono-tech font-bold hover:opacity-90 transition-opacity"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl metallic-btn-platinum text-xs font-mono-tech font-bold hover:brightness-110 transition-[filter]"
                   >
                     <ExternalLink size={14} /> View PDF
                   </a>
                   <a
                     href={encodeURI(activeCert.pdf)}
                     download
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-secondary/70 text-foreground text-xs font-mono-tech font-bold hover:border-primary/40 transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--bright-silver-border)] bg-secondary/70 text-foreground text-xs font-mono-tech font-bold hover:border-[var(--cyan-border)] hover:text-[var(--cyan)] transition-colors"
                   >
                     <Download size={14} /> Download
                   </a>

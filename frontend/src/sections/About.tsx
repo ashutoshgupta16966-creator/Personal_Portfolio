@@ -48,8 +48,8 @@ export default function About() {
               <div className="relative w-full max-w-[280px] rounded-2xl p-2.5 bg-secondary/50 border border-border/80 shadow-xl overflow-hidden group">
                 <div className="relative aspect-square rounded-xl overflow-hidden bg-background/50">
                   <img
-                    src="/assets/profile.jpeg"
-                    alt="Ashutosh Gupta"
+                    src="/assets/story-portrait.jpg"
+                    alt="Ashutosh Gupta portrait in a light blue formal shirt, maroon tie, and GL Bajaj lanyard against a dark tech background"
                     className="w-full h-full object-cover object-top filter contrast-[1.05] group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60" />

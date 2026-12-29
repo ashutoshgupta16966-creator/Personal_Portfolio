@@ -6,10 +6,10 @@ type SkillNode = { id: string; label: string; x: number; y: number; group: strin
 type SkillGroup = { id: string; label: string; color: string; icon: typeof Code2; description: string };
 
 const groups: SkillGroup[] = [
-  { id: "core", label: "Programming & Core", color: "var(--gold)", icon: Code2, description: "Core languages and query fundamentals." },
-  { id: "data", label: "Data Analytics", color: "var(--silver)", icon: BarChart3, description: "Analysis and visualization foundations." },
-  { id: "web", label: "Web Basics", color: "var(--gold-text)", icon: Globe, description: "Frontend and web building blocks." },
-  { id: "tools", label: "Dev Tools", color: "hsl(var(--muted-foreground))", icon: Wrench, description: "Daily tools for building and shipping." },
+  { id: "core", label: "Programming & Core", color: "var(--cyan)", icon: Code2, description: "Core languages and query fundamentals." },
+  { id: "data", label: "Data Analytics", color: "var(--bright-silver)", icon: BarChart3, description: "Analysis and visualization foundations." },
+  { id: "web", label: "Web Basics", color: "var(--sapphire)", icon: Globe, description: "Frontend and web building blocks." },
+  { id: "tools", label: "Dev Tools", color: "var(--ice-platinum)", icon: Wrench, description: "Daily tools for building and shipping." },
 ];
 
 const nodes: SkillNode[] = [
@@ -53,10 +53,10 @@ const edges: [string, string][] = [
 ];
 
 const proficiencies = [
-  { name: "Git / GitHub", level: 70, barStyle: "linear-gradient(90deg, var(--silver) 0%, var(--silver-hi) 100%)" },
-  { name: "Python", level: 70, barStyle: "linear-gradient(90deg, var(--gold) 0%, var(--gold-hi) 100%)" },
-  { name: "SQL", level: 70, barStyle: "linear-gradient(90deg, var(--gold) 0%, var(--silver) 100%)" },
-  { name: "HTML & CSS", level: 65, barStyle: "linear-gradient(90deg, var(--silver) 0%, var(--gold) 100%)" },
+  { name: "Git / GitHub", level: 70, barStyle: "linear-gradient(90deg, var(--bright-silver) 0%, var(--cyan) 100%)" },
+  { name: "Python", level: 70, barStyle: "linear-gradient(90deg, var(--cyan) 0%, var(--sapphire) 100%)" },
+  { name: "SQL", level: 70, barStyle: "linear-gradient(90deg, var(--sapphire) 0%, var(--cyan) 100%)" },
+  { name: "HTML & CSS", level: 65, barStyle: "linear-gradient(90deg, var(--bright-silver) 0%, var(--sapphire) 100%)" },
 ];
 
 export default function Skills() {
@@ -96,8 +96,9 @@ export default function Skills() {
             initial={reduce ? false : { y: 18 }}
             animate={inView ? { y: 0 } : undefined}
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-3 rounded-3xl metallic-card p-4 sm:p-6 overflow-hidden"
+            className="lg:col-span-3 rounded-3xl metallic-card-cyan p-4 sm:p-6 overflow-hidden relative"
           >
+            <div className="absolute top-0 inset-x-0 h-px specular-top-cyan pointer-events-none" aria-hidden="true" />
             <div className="flex flex-wrap gap-2 mb-4 font-mono-tech">
               <button
                 type="button"
@@ -107,8 +108,8 @@ export default function Skills() {
                 }}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
                   activeGroup === "all"
-                    ? "bg-primary/10 text-[var(--gold-text)] border-[var(--border-gold)]"
-                    : "bg-secondary/60 text-muted-foreground border-[var(--border-silver)] hover:text-foreground"
+                    ? "bg-[var(--cyan-soft)] text-[var(--cyan)] border-[var(--cyan-border)]"
+                    : "bg-secondary/60 text-muted-foreground border-[var(--bright-silver-border)] hover:text-foreground"
                 }`}
               >
                 All ({nodes.length})
@@ -126,8 +127,8 @@ export default function Skills() {
                     }}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
                       active
-                        ? "bg-primary/10 text-foreground border-primary/40"
-                        : "bg-secondary/60 text-muted-foreground border-border hover:text-foreground"
+                        ? "bg-[var(--cyan-soft)] text-foreground border-[var(--cyan-border)]"
+                        : "bg-secondary/60 text-muted-foreground border-[var(--bright-silver-border)] hover:text-foreground hover:border-[var(--cyan-border)]"
                     }`}
                   >
                     <Icon size={12} style={{ color: g.color }} />
@@ -183,8 +184,8 @@ export default function Skills() {
                     cy="51"
                     r="6.8"
                     fill="hsl(var(--card))"
-                    stroke="hsl(var(--primary))"
-                    strokeOpacity="0.4"
+                    stroke="var(--cyan)"
+                    strokeOpacity="0.45"
                     strokeWidth="0.45"
                   />
                   <text
@@ -193,7 +194,7 @@ export default function Skills() {
                     textAnchor="middle"
                     fontSize="2.35"
                     fontWeight="700"
-                    fill="var(--gold-text)"
+                    fill="var(--cyan)"
                   >
                     Core
                   </text>
@@ -285,7 +286,7 @@ export default function Skills() {
                 <button
                   type="button"
                   onClick={() => setFocusedNode(null)}
-                  className="text-primary hover:underline"
+                  className="text-[var(--cyan)] hover:underline"
                 >
                   Clear focus
                 </button>
@@ -300,7 +301,8 @@ export default function Skills() {
             transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-2 space-y-5"
           >
-            <div className="rounded-2xl metallic-card p-6">
+            <div className="rounded-2xl metallic-card-cyan p-6 relative overflow-hidden">
+              <div className="absolute top-0 inset-x-0 h-px specular-top-cyan pointer-events-none" aria-hidden="true" />
               <div className="flex items-center justify-between mb-5 font-mono-tech">
                 <span className="text-xs font-bold uppercase tracking-wider text-foreground">Core proficiency</span>
                 <span className="text-[11px] text-muted-foreground">Self-assessed</span>
@@ -310,9 +312,9 @@ export default function Skills() {
                   <div key={name}>
                     <div className="flex items-center justify-between mb-1.5 font-mono-tech">
                       <span className="text-xs font-semibold text-foreground">{name}</span>
-                      <span className="text-xs text-[var(--gold-text)] font-bold tabular-nums">{level}%</span>
+                      <span className="text-xs text-[var(--cyan)] font-bold tabular-nums">{level}%</span>
                     </div>
-                    <div className="h-2 rounded-full bg-[var(--elevated)] overflow-hidden border border-[var(--border-silver)]">
+                    <div className="h-2 rounded-full bg-[var(--elevated)] overflow-hidden border border-[var(--bright-silver-border)]">
                       <motion.div
                         className="h-full rounded-full origin-left"
                         style={{ background: barStyle }}
@@ -341,8 +343,8 @@ export default function Skills() {
                     }}
                     className={`text-left rounded-2xl border p-4 transition-colors ${
                       active
-                        ? "border-[var(--border-gold)] bg-primary/[0.08]"
-                        : "border-[var(--border-silver)] bg-card/70 hover:border-[var(--border-gold)]"
+                        ? "border-[var(--cyan-border)] bg-[var(--cyan-soft)]"
+                        : "border-[var(--bright-silver-border)] bg-card/70 hover:border-[var(--cyan-border)]"
                     }`}
                   >
                     <div className="flex items-start gap-3">
