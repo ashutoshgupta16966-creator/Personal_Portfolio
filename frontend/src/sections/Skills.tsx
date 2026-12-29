@@ -1,277 +1,371 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef, useState } from "react";
-import { BarChart3, Globe, Wrench, Code2, Database } from "lucide-react";
-import {
-  SiPython,
-  SiPandas,
-  SiNumpy,
-  SiHtml5,
-  SiCss,
-  SiJavascript,
-  SiReact,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiGit,
-  SiGithub,
-  SiGooglecolab,
-} from "react-icons/si";
+import { Globe, Wrench, Code2, BarChart3 } from "lucide-react";
 
-const categories = [
-  {
-    id: "programming",
-    label: "Programming & Core",
-    icon: Code2,
-    accent: "from-blue-500/15 to-indigo-500/5",
-    border: "border-blue-400/25",
-    iconColor: "text-blue-400",
-    badgeBg: "bg-blue-500/10 text-blue-400",
-    skills: [
-      { name: "Python", icon: SiPython, color: "#3776AB" },
-      { name: "SQL", icon: Database, color: "#0EA5E9" },
-    ],
-  },
-  {
-    id: "data-analytics",
-    label: "Data Analytics (Basics)",
-    icon: BarChart3,
-    accent: "from-emerald-500/15 to-teal-500/5",
-    border: "border-emerald-400/25",
-    iconColor: "text-emerald-400",
-    badgeBg: "bg-emerald-500/10 text-emerald-400",
-    skills: [
-      { name: "Pandas", icon: SiPandas, color: "#150458" },
-      { name: "NumPy", icon: SiNumpy, color: "#4DABCF" },
-      { name: "Matplotlib", icon: BarChart3, color: "#11557C" },
-    ],
-  },
-  {
-    id: "web-basics",
-    label: "Web Basics",
-    icon: Globe,
-    accent: "from-cyan-500/15 to-sky-500/5",
-    border: "border-cyan-400/25",
-    iconColor: "text-cyan-400",
-    badgeBg: "bg-cyan-500/10 text-cyan-400",
-    skills: [
-      { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
-      { name: "CSS3", icon: SiCss, color: "#1572B6" },
-      { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-      { name: "React", icon: SiReact, color: "#61DAFB" },
-      { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-      { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
-    ],
-  },
-  {
-    id: "dev-tools",
-    label: "Dev Tools",
-    icon: Wrench,
-    accent: "from-orange-500/15 to-amber-500/5",
-    border: "border-orange-400/25",
-    iconColor: "text-orange-400",
-    badgeBg: "bg-orange-500/10 text-orange-400",
-    skills: [
-      { name: "Git", icon: SiGit, color: "#F05032" },
-      { name: "GitHub", icon: SiGithub, color: "#ffffff" },
-      { name: "VS Code", icon: Code2, color: "#007ACC" },
-      { name: "Google Colab", icon: SiGooglecolab, color: "#F9AB00" },
-    ],
-  },
+type SkillNode = { id: string; label: string; x: number; y: number; group: string; level?: number };
+type SkillGroup = { id: string; label: string; color: string; icon: typeof Code2; description: string };
+
+const groups: SkillGroup[] = [
+  { id: "core", label: "Programming & Core", color: "hsl(var(--primary))", icon: Code2, description: "Core languages and query fundamentals." },
+  { id: "data", label: "Data Analytics", color: "#10B981", icon: BarChart3, description: "Analysis and visualization foundations." },
+  { id: "web", label: "Web Basics", color: "#06B6D4", icon: Globe, description: "Frontend and web building blocks." },
+  { id: "tools", label: "Dev Tools", color: "#F59E0B", icon: Wrench, description: "Daily tools for building and shipping." },
 ];
 
-// Flat skill bar data
-const topSkills = [
-  { name: "Git / GitHub", level: 70, color: "bg-orange-500" },
-  { name: "Python", level: 70, color: "bg-blue-500" },
+const nodes: SkillNode[] = [
+  { id: "python", label: "Python", x: 18, y: 24, group: "core", level: 70 },
+  { id: "sql", label: "SQL", x: 30, y: 39, group: "core", level: 70 },
+
+  { id: "pandas", label: "Pandas", x: 16, y: 66, group: "data" },
+  { id: "numpy", label: "NumPy", x: 28, y: 80, group: "data" },
+  { id: "matplotlib", label: "Matplotlib", x: 40, y: 66, group: "data" },
+
+  { id: "html", label: "HTML5", x: 64, y: 18, group: "web" },
+  { id: "css", label: "CSS3", x: 78, y: 29, group: "web" },
+  { id: "js", label: "JavaScript", x: 84, y: 46, group: "web" },
+  { id: "react", label: "React", x: 73, y: 59, group: "web" },
+  { id: "tailwind", label: "Tailwind CSS", x: 84, y: 74, group: "web" },
+  { id: "node", label: "Node.js", x: 64, y: 76, group: "web" },
+
+  { id: "git", label: "Git", x: 48, y: 15, group: "tools", level: 70 },
+  { id: "github", label: "GitHub", x: 49, y: 31, group: "tools" },
+  { id: "vscode", label: "VS Code", x: 54, y: 88, group: "tools" },
+  { id: "colab", label: "Google Colab", x: 35, y: 90, group: "tools" },
+];
+
+const edges: [string, string][] = [
+  ["python", "sql"],
+  ["python", "pandas"],
+  ["sql", "pandas"],
+  ["pandas", "numpy"],
+  ["pandas", "matplotlib"],
+  ["numpy", "matplotlib"],
+  ["python", "git"],
+  ["html", "css"],
+  ["css", "js"],
+  ["js", "react"],
+  ["react", "tailwind"],
+  ["js", "node"],
+  ["git", "github"],
+  ["github", "vscode"],
+  ["sql", "colab"],
+  ["react", "github"],
+];
+
+const proficiencies = [
+  { name: "Git / GitHub", level: 70, color: "bg-amber-500" },
+  { name: "Python", level: 70, color: "bg-primary" },
   { name: "SQL", level: 70, color: "bg-cyan-500" },
   { name: "HTML & CSS", level: 65, color: "bg-emerald-500" },
 ];
 
 export default function Skills() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const [activeTab, setActiveTab] = useState("programming");
+  const ref = useRef<HTMLElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: "some" });
+  const reduce = useReducedMotion();
+  const [activeGroup, setActiveGroup] = useState<string>("all");
+  const [focusedNode, setFocusedNode] = useState<string | null>(null);
 
-  const active = categories.find((c) => c.id === activeTab) ?? categories[0];
+  const groupMap = Object.fromEntries(groups.map((g) => [g.id, g]));
+  const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n]));
+  const isNodeVisible = (id: string) => activeGroup === "all" || nodeById[id]?.group === activeGroup;
 
   return (
     <section id="skills" className="py-24 relative" ref={ref}>
       <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="mb-14"
+          initial={reduce ? false : { y: 18 }}
+          animate={inView ? { y: 0 } : undefined}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-10"
         >
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
-            <span className="text-muted-foreground font-normal">TOOLKIT &amp; CAPABILITIES</span>
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
-            Technologies I Work With
+          <p className="font-mono-tech text-xs text-muted-foreground uppercase tracking-[0.22em] mb-3">
+            Toolkit &amp; capabilities
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground text-balance">
+            Technologies I work with
           </h2>
-          <p className="mt-3 text-muted-foreground max-w-xl text-sm sm:text-base">
-            Full-stack expertise across modern technologies, data pipelines, and developer tooling.
+          <p className="mt-3 text-muted-foreground max-w-xl text-sm sm:text-base leading-relaxed">
+            An interactive mind-map of the tools I use across programming, data analytics, web basics, and dev workflows.
           </p>
         </motion.div>
 
-        {/* Video Frame 00:05 - Flowing tech marquee/badges */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="p-4 sm:p-5 rounded-2xl border border-white/10 bg-card/50 backdrop-blur-md mb-12 overflow-hidden"
-        >
-          <div className="flex flex-wrap gap-2.5 items-center justify-center font-mono-tech text-xs">
-            {[
-              { name: "Python", icon: SiPython, color: "#3776AB" },
-              { name: "React", icon: SiReact, color: "#61DAFB" },
-              { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-              { name: "TypeScript", icon: Code2, color: "#3178C6" },
-              { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-              { name: "Node.js", icon: SiNodedotjs, color: "#5FA04E" },
-              { name: "Pandas", icon: SiPandas, color: "#150458" },
-              { name: "NumPy", icon: SiNumpy, color: "#4DABCF" },
-              { name: "HTML5 & CSS3", icon: SiHtml5, color: "#E34F26" },
-              { name: "Git & GitHub", icon: SiGithub, color: "#ffffff" },
-              { name: "Google Colab", icon: SiGooglecolab, color: "#F9AB00" },
-              { name: "VS Code", icon: Code2, color: "#007ACC" },
-            ].map(({ name, icon: TechIcon, color }) => (
-              <span
-                key={name}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-secondary/60 border border-border/80 text-foreground hover:border-primary/50 hover:bg-card transition-all cursor-default"
+        <div className="grid lg:grid-cols-5 gap-8 items-start">
+          {/* Interactive SVG Connected Graph */}
+          <motion.div
+            initial={reduce ? false : { y: 18 }}
+            animate={inView ? { y: 0 } : undefined}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-3 rounded-3xl border border-border/80 bg-card/75 backdrop-blur-md p-4 sm:p-6 overflow-hidden"
+          >
+            <div className="flex flex-wrap gap-2 mb-4 font-mono-tech">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveGroup("all");
+                  setFocusedNode(null);
+                }}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
+                  activeGroup === "all"
+                    ? "bg-primary/10 text-primary border-primary/35"
+                    : "bg-secondary/60 text-muted-foreground border-border hover:text-foreground"
+                }`}
               >
-                <TechIcon size={15} style={{ color }} />
-                <span className="font-semibold text-xs">{name}</span>
-              </span>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Proficiency Bars + Interactive Category Tabs */}
-        <div className="grid lg:grid-cols-5 gap-8 mb-12">
-          {/* Left: Core Proficiency bars */}
-          <motion.div
-            className="lg:col-span-2 space-y-5 rounded-2xl border border-white/10 bg-card/60 backdrop-blur-md p-6"
-            initial={{ opacity: 0, x: -24 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.15 }}
-          >
-            <div className="flex items-center justify-between mb-4 font-mono-tech">
-              <div className="flex items-center gap-2">
-                <Code2 size={16} className="text-primary" />
-                <span className="text-xs font-bold uppercase tracking-wider text-foreground">
-                  Core Proficiency
-                </span>
-              </div>
-              <span className="text-[11px] text-muted-foreground">METRICS</span>
-            </div>
-
-            {topSkills.map(({ name, level, color }, si) => (
-              <div key={name}>
-                <div className="flex items-center justify-between mb-1.5 font-mono-tech">
-                  <span className="text-xs font-semibold text-foreground">{name}</span>
-                  <span className="text-xs text-primary font-bold">{level}%</span>
-                </div>
-                <div className="h-2 rounded-full bg-secondary/80 overflow-hidden border border-border/40">
-                  <motion.div
-                    className={`h-full rounded-full ${color}`}
-                    initial={{ width: 0 }}
-                    animate={inView ? { width: `${level}%` } : {}}
-                    transition={{ duration: 1.1, delay: 0.3 + si * 0.12, ease: "easeOut" }}
-                  />
-                </div>
-              </div>
-            ))}
-          </motion.div>
-
-          {/* Right: Tabbed Skill Details */}
-          <motion.div
-            className="lg:col-span-3 rounded-2xl border border-white/10 bg-card/60 backdrop-blur-md p-6"
-            initial={{ opacity: 0, x: 24 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            {/* Tab buttons */}
-            <div className="flex flex-wrap gap-2 mb-6 font-mono-tech">
-              {categories.map(({ id, label, icon: CatIcon, badgeBg }) => (
-                <button
-                  key={id}
-                  onClick={() => setActiveTab(id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
-                    activeTab === id
-                      ? `${badgeBg} border-transparent shadow-sm`
-                      : "bg-background border-border text-muted-foreground hover:text-foreground hover:bg-secondary"
-                  }`}
-                >
-                  <CatIcon size={12} />
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            {/* Active category skills */}
-            <motion.div
-              key={active.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className={`rounded-xl border ${active.border} bg-gradient-to-br ${active.accent} p-5 min-h-[140px] flex items-center`}
-            >
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full font-mono-tech">
-                {active.skills.map(({ name, icon: SkillIcon, color }) => (
-                  <div
-                    key={name}
-                    data-testid={`skill-item-${name.toLowerCase().replace(/[\s/.]+/g, "-")}`}
-                    className="flex flex-col items-center gap-2 p-3 rounded-xl bg-background/80 border border-border/70 hover:border-primary/50 hover:bg-background transition-all cursor-default group"
+                All ({nodes.length})
+              </button>
+              {groups.map((g) => {
+                const Icon = g.icon;
+                const active = activeGroup === g.id;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveGroup(active ? "all" : g.id);
+                      setFocusedNode(null);
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
+                      active
+                        ? "bg-primary/10 text-foreground border-primary/40"
+                        : "bg-secondary/60 text-muted-foreground border-border hover:text-foreground"
+                    }`}
                   >
-                    <SkillIcon
-                      size={24}
-                      style={{ color }}
-                      className="group-hover:scale-110 transition-transform duration-200"
+                    <Icon size={12} style={{ color: g.color }} />
+                    {g.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full" style={{ aspectRatio: "4 / 3" }}>
+              <svg
+                viewBox="0 0 100 100"
+                className="absolute inset-0 w-full h-full overflow-visible"
+                role="img"
+                aria-label="Interactive skills connection map"
+              >
+                <defs>
+                  <filter id="skill-node-glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="1.1" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                {/* Connection edges */}
+                {edges.map(([a, b]) => {
+                  const na = nodeById[a];
+                  const nb = nodeById[b];
+                  const groupVisible = isNodeVisible(a) && isNodeVisible(b);
+                  const hot = focusedNode === a || focusedNode === b;
+                  return (
+                    <line
+                      key={`${a}-${b}`}
+                      x1={na.x}
+                      y1={na.y}
+                      x2={nb.x}
+                      y2={nb.y}
+                      stroke={hot ? groupMap[na.group].color : "hsl(var(--border))"}
+                      strokeWidth={hot ? 0.65 : 0.35}
+                      strokeOpacity={groupVisible ? (hot ? 0.95 : 0.7) : 0.14}
+                      strokeLinecap="round"
+                      style={{ transition: "stroke-opacity 200ms ease, stroke-width 200ms ease" }}
                     />
-                    <span className="text-[11px] font-semibold text-center leading-tight text-muted-foreground group-hover:text-foreground transition-colors">
-                      {name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
+                  );
+                })}
 
-        {/* Category overview cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {categories.map(({ id, label, icon: CatIcon, accent, border, iconColor, badgeBg, skills }, ci) => (
-            <motion.div
-              key={id}
-              initial={{ opacity: 0, y: 24 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.2 + ci * 0.08 }}
-              data-testid={`card-skill-${id}`}
-              className={`rounded-2xl border ${border} bg-gradient-to-br ${accent} bg-card/60 p-5 hover:-translate-y-1 transition-all duration-300 font-mono-tech`}
-            >
-              <div className="mb-4">
-                <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${badgeBg}`}>
-                  <CatIcon size={12} className={iconColor} />
-                  {label}
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {skills.map(({ name, icon: SkillIcon, color }) => (
-                  <div
-                    key={name}
-                    className="flex flex-col items-center gap-1.5 p-2 rounded-xl bg-background/80 border border-border/70 hover:border-primary/40 transition-all cursor-default group"
+                {/* Center anchor hub */}
+                <g aria-hidden="true">
+                  <circle
+                    cx="50"
+                    cy="51"
+                    r="6.8"
+                    fill="hsl(var(--card))"
+                    stroke="hsl(var(--primary))"
+                    strokeOpacity="0.4"
+                    strokeWidth="0.45"
+                  />
+                  <text
+                    x="50"
+                    y="50.4"
+                    textAnchor="middle"
+                    fontSize="2.35"
+                    fontWeight="700"
+                    fill="hsl(var(--primary))"
                   >
-                    <SkillIcon size={18} style={{ color }} className="group-hover:scale-110 transition-transform duration-200" />
-                    <span className="text-[10px] font-medium text-center text-muted-foreground group-hover:text-foreground">
-                      {name}
-                    </span>
+                    Core
+                  </text>
+                  <text
+                    x="50"
+                    y="53.6"
+                    textAnchor="middle"
+                    fontSize="2"
+                    fill="hsl(var(--muted-foreground))"
+                  >
+                    Stack
+                  </text>
+                </g>
+
+                {/* Skill nodes */}
+                {nodes.map((n) => {
+                  const g = groupMap[n.group];
+                  const visible = isNodeVisible(n.id);
+                  const isConnected =
+                    focusedNode === null
+                      ? false
+                      : focusedNode === n.id ||
+                        edges.some(
+                          ([a, b]) => (a === focusedNode && b === n.id) || (b === focusedNode && a === n.id)
+                        );
+                  const isHot = focusedNode === n.id || isConnected;
+                  const dim = focusedNode ? !isHot : !visible;
+
+                  return (
+                    <g
+                      key={n.id}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`${n.label} — ${g.label}${n.level ? ` (${n.level}%)` : ""}`}
+                      onMouseEnter={() => setFocusedNode(n.id)}
+                      onMouseLeave={() => setFocusedNode(null)}
+                      onFocus={() => setFocusedNode(n.id)}
+                      onBlur={() => setFocusedNode(null)}
+                      onClick={() => setFocusedNode((cur) => (cur === n.id ? null : n.id))}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setFocusedNode((cur) => (cur === n.id ? null : n.id));
+                        }
+                      }}
+                      style={{
+                        cursor: "pointer",
+                        opacity: dim ? 0.22 : 1,
+                        transition: "opacity 200ms ease",
+                        outline: "none",
+                      }}
+                    >
+                      <circle cx={n.x} cy={n.y} r={isHot ? 3.5 : 2.5} fill={g.color} fillOpacity={isHot ? 0.26 : 0.14} />
+                      <circle
+                        cx={n.x}
+                        cy={n.y}
+                        r={isHot ? 1.8 : 1.25}
+                        fill={g.color}
+                        filter={focusedNode === n.id ? "url(#skill-node-glow)" : undefined}
+                      />
+                      <text
+                        x={n.x}
+                        y={n.y - 3.3}
+                        textAnchor="middle"
+                        fontSize="2.6"
+                        fontWeight={isHot ? "700" : "600"}
+                        fill={isHot ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))"}
+                        stroke="hsl(var(--card))"
+                        strokeWidth="1.2"
+                        style={{ paintOrder: "stroke fill" }}
+                      >
+                        {n.label}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+
+            <div className="mt-3 pt-3 border-t border-border/50 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-tech text-muted-foreground">
+              <span>
+                {focusedNode
+                  ? `${nodeById[focusedNode].label} · ${groupMap[nodeById[focusedNode].group].label}${
+                      nodeById[focusedNode].level ? ` (${nodeById[focusedNode].level}%)` : ""
+                    }`
+                  : "Hover, tap, or focus any node to trace connections."}
+              </span>
+              {focusedNode && (
+                <button
+                  type="button"
+                  onClick={() => setFocusedNode(null)}
+                  className="text-primary hover:underline"
+                >
+                  Clear focus
+                </button>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Right Column: Core Proficiency + Interactive Groups */}
+          <motion.div
+            initial={reduce ? false : { y: 18 }}
+            animate={inView ? { y: 0 } : undefined}
+            transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-2 space-y-5"
+          >
+            <div className="rounded-2xl border border-border/80 bg-card/75 backdrop-blur-md p-6">
+              <div className="flex items-center justify-between mb-5 font-mono-tech">
+                <span className="text-xs font-bold uppercase tracking-wider text-foreground">Core proficiency</span>
+                <span className="text-[11px] text-muted-foreground">Self-assessed</span>
+              </div>
+              <div className="space-y-4">
+                {proficiencies.map(({ name, level, color }, i) => (
+                  <div key={name}>
+                    <div className="flex items-center justify-between mb-1.5 font-mono-tech">
+                      <span className="text-xs font-semibold text-foreground">{name}</span>
+                      <span className="text-xs text-primary font-bold tabular-nums">{level}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-secondary/90 overflow-hidden border border-border/50">
+                      <motion.div
+                        className={`h-full rounded-full ${color} origin-left`}
+                        initial={reduce ? { scaleX: level / 100 } : { scaleX: 0.18 }}
+                        animate={{ scaleX: inView ? level / 100 : level / 100 }}
+                        transition={{ duration: reduce ? 0 : 0.85, delay: reduce ? 0 : 0.2 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
-            </motion.div>
-          ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+              {groups.map((g) => {
+                const Icon = g.icon;
+                const active = activeGroup === g.id;
+                const count = nodes.filter((n) => n.group === g.id).length;
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveGroup(active ? "all" : g.id);
+                      setFocusedNode(null);
+                    }}
+                    className={`text-left rounded-2xl border p-4 transition-colors ${
+                      active
+                        ? "border-primary/50 bg-primary/5"
+                        : "border-border/80 bg-card/60 hover:border-primary/35"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <span
+                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border border-border/60 bg-background/80"
+                        style={{ color: g.color }}
+                      >
+                        <Icon size={16} />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-bold text-foreground">{g.label}</span>
+                          <span className="text-[10px] font-mono-tech px-1.5 py-0.5 rounded-full bg-secondary text-muted-foreground tabular-nums">
+                            {count}
+                          </span>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{g.description}</p>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

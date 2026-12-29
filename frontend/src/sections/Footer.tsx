@@ -17,14 +17,14 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           {[
             { icon: Github, href: "https://github.com/ashutoshgupta16966-creator", label: "GitHub" },
-            { icon: Linkedin, href: "https://linkedin.com/in/ashutosh-gupta-9a8b07347", label: "LinkedIn" },
+            { icon: Linkedin, href: "https://www.linkedin.com/in/ashutosh-gupta-910148381", label: "LinkedIn" },
             { icon: Mail, href: "mailto:ashutoshgupta16966@gmail.com", label: "Email" },
           ].map(({ icon: Icon, href, label }) => (
             <a
               key={label}
               href={href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={href.startsWith("mailto:") ? undefined : "_blank"}
+              rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
               data-testid={`link-footer-${label.toLowerCase()}`}
               className="w-8 h-8 rounded-lg bg-secondary/80 border border-border/70 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-secondary transition-all"
               aria-label={label}

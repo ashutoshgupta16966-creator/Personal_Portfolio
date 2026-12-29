@@ -1,19 +1,134 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { useEffect, useRef } from "react";
+
+function WaveGrid() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const reduce = useReducedMotion();
+  const pointer = useRef({ x: 0.5, y: 0.5, active: false });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let raf = 0;
+    let w = 0;
+    let h = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const readPrimary = () => {
+      const raw = getComputedStyle(document.documentElement)
+        .getPropertyValue("--primary")
+        .trim();
+      return raw ? raw.split(/\s+/).join(", ") : "245, 85%, 68%";
+    };
+
+    let primaryHsl = readPrimary();
+    let isDark = document.documentElement.classList.contains("dark");
+
+    const observer = new MutationObserver(() => {
+      primaryHsl = readPrimary();
+      isDark = document.documentElement.classList.contains("dark");
+      if (reduce) draw(0);
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      w = parent.clientWidth;
+      h = parent.clientHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reduce) draw(0);
+    };
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, w, h);
+      const spacing = w < 640 ? 32 : 30;
+      const cols = Math.ceil(w / spacing) + 2;
+      const rows = Math.ceil(h / spacing) + 2;
+      const time = t * 0.001;
+      const px = pointer.current.x * w;
+      const py = pointer.current.y * h;
+      const baseAlpha = isDark ? 0.16 : 0.14;
+      const boostAlpha = isDark ? 0.42 : 0.34;
+      for (let iy = 0; iy < rows; iy++) {
+        for (let ix = 0; ix < cols; ix++) {
+          const baseX = ix * spacing;
+          const baseY = iy * spacing;
+          const dx = baseX - px;
+          const dy = baseY - py;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const influence = !reduce && pointer.current.active ? Math.max(0, 1 - dist / 260) : 0;
+          const wave = reduce
+            ? 0
+            : Math.sin(baseX * 0.018 + time * 1.1) * Math.cos(baseY * 0.018 + time * 0.85) * 2.8;
+          const repel = influence * 9;
+          const ox = (dx / (dist || 1)) * repel;
+          const oy = (dy / (dist || 1)) * repel;
+          const x = baseX + wave + ox;
+          const y = baseY + wave * 0.6 + oy;
+          const shimmer = reduce ? 0 : (Math.sin(time + ix * 0.3 + iy * 0.2) + 1) * 0.03;
+          const alpha = baseAlpha + influence * boostAlpha + shimmer;
+          const size = 1.15 + influence * 1.6;
+          ctx.beginPath();
+          ctx.fillStyle = `hsla(${primaryHsl}, ${alpha.toFixed(3)})`;
+          ctx.arc(x, y, size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      if (!reduce) {
+        raf = requestAnimationFrame(draw);
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      pointer.current = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, active: true };
+    };
+    const onLeave = () => {
+      pointer.current.active = false;
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+    if (!reduce) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("pointerleave", onLeave);
+      raf = requestAnimationFrame(draw);
+    }
+
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerleave", onLeave);
+    };
+  }, [reduce]);
+
+  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true" />;
+}
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[92vh] flex items-center overflow-hidden pt-24 pb-16 md:py-32"
+      className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-10 md:py-24"
     >
-      {/* Background ambient light orbs */}
-      <div className="absolute top-1/4 left-1/10 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/10 w-[450px] h-[450px] bg-accent/10 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none">
+        <WaveGrid />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background" />
+      </div>
+      <div className="absolute top-1/4 left-1/10 w-[420px] h-[420px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/10 w-[380px] h-[380px] bg-accent/10 rounded-full blur-[130px] pointer-events-none" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 w-full">
-        {/* Top Technical Metadata Bar */}
         <motion.div
           className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-border/40 font-mono-tech text-xs"
           initial={{ opacity: 0, y: -10 }}
@@ -21,11 +136,10 @@ export default function Hero() {
           transition={{ duration: 0.5 }}
         >
           <div className="flex items-center gap-3">
-            <span className="text-muted-foreground hidden sm:inline">CSE B.TECH '29</span>
+            <span className="text-muted-foreground hidden sm:inline">CSE B.TECH &apos;29</span>
           </div>
-
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[11px] font-semibold">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-semibold">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-indicator" />
               OPEN TO OPPORTUNITIES
             </span>
@@ -33,10 +147,17 @@ export default function Hero() {
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Big Statement & Intro */}
           <div className="lg:col-span-7 text-left">
+            <motion.p
+              className="font-mono-tech text-xs sm:text-sm text-muted-foreground tracking-[0.18em] uppercase mb-5"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.05 }}
+            >
+              Ashutosh Gupta · Portfolio
+            </motion.p>
             <motion.h1
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.04] mb-6 uppercase tracking-tight text-foreground"
+              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.04] mb-6 uppercase tracking-tight text-foreground text-balance"
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.15 }}
@@ -59,7 +180,6 @@ export default function Hero() {
               B.Tech CSE Student at GL Bajaj Group of Institutions, Mathura | Python | Exploring AI/ML, Data Analytics &amp; Software Development.
             </motion.p>
 
-            {/* Spec / Tag pills */}
             <motion.div
               className="flex flex-wrap gap-2.5 mb-9 font-mono-tech text-xs"
               initial={{ opacity: 0, y: 16 }}
@@ -68,8 +188,8 @@ export default function Hero() {
             >
               {[
                 { label: "3+ Deployed Projects", color: "text-primary border-primary/30 bg-primary/10" },
-                { label: "5+ Certifications", color: "text-violet-400 border-violet-400/30 bg-violet-500/10" },
-                { label: "Python · SQL", color: "text-emerald-400 border-emerald-400/30 bg-emerald-500/10" },
+                { label: "5+ Certifications", color: "text-violet-600 dark:text-violet-400 border-violet-500/30 bg-violet-500/10" },
+                { label: "Python · SQL", color: "text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10" },
               ].map(({ label, color }) => (
                 <span
                   key={label}
@@ -80,7 +200,6 @@ export default function Hero() {
               ))}
             </motion.div>
 
-            {/* Call to action buttons */}
             <motion.div
               className="flex flex-wrap gap-3.5 mb-10"
               initial={{ opacity: 0, y: 16 }}
@@ -103,28 +222,29 @@ export default function Hero() {
               </button>
             </motion.div>
 
-            {/* Comms links */}
             <motion.div
               className="flex items-center gap-4 font-mono-tech text-xs"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.55 }}
             >
+              <span className="text-muted-foreground tracking-wider text-[11px]">Connect:</span>
               {[
                 { icon: Github, label: "GitHub", href: "https://github.com/ashutoshgupta16966-creator" },
-                { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/ashutosh-gupta-9a8b07347" },
+                { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/ashutosh-gupta-910148381" },
                 { icon: Mail, label: "Email", href: "mailto:ashutoshgupta16966@gmail.com" },
               ].map(({ icon: Icon, label, href }) => (
                 <a
                   key={label}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid={`link-social-${label.toLowerCase()}`}
-                  className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-all group"
+                  target={href.startsWith("mailto") ? undefined : "_blank"}
+                  rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                  data-testid={`link-hero-${label.toLowerCase()}`}
+                  className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-all group"
+                  aria-label={label}
                 >
-                  <span className="w-8 h-8 rounded-lg bg-card/80 border border-border/70 flex items-center justify-center group-hover:border-primary/50 group-hover:bg-primary/10 transition-all">
-                    <Icon size={14} className="group-hover:text-primary transition-colors" />
+                  <span className="p-2 rounded-lg bg-secondary/50 border border-border/50 group-hover:border-primary/40 group-hover:bg-primary/10 transition-colors">
+                    <Icon size={15} />
                   </span>
                   <span className="hidden sm:inline">{label}</span>
                 </a>
@@ -132,36 +252,21 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Column: Hero Profile Frame Inspired by Video */}
           <div className="lg:col-span-5 flex justify-center">
             <motion.div
               className="relative w-full max-w-md"
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
             >
-              {/* Futuristic card frame */}
-              <div className="relative rounded-3xl border border-white/10 bg-gradient-to-b from-card/80 to-card/40 backdrop-blur-2xl p-4 shadow-2xl shadow-black/60 overflow-hidden">
-                {/* Glow backlight behind profile */}
-                <div className="absolute inset-0 bg-radial-gradient from-primary/15 via-transparent to-transparent pointer-events-none" />
-
-                {/* Corner accent marks */}
-                <span className="absolute top-3 left-3 text-[10px] font-mono-tech text-primary/70">┌─</span>
-                <span className="absolute top-3 right-3 text-[10px] font-mono-tech text-primary/70">─┐</span>
-                <span className="absolute bottom-3 left-3 text-[10px] font-mono-tech text-primary/70">└─</span>
-                <span className="absolute bottom-3 right-3 text-[10px] font-mono-tech text-primary/70">─┘</span>
-
-                {/* Profile Image with subtle lighting */}
+              <div className="relative rounded-3xl border border-border/80 bg-gradient-to-b from-card/85 to-card/55 backdrop-blur-2xl p-4 shadow-2xl shadow-black/25 dark:shadow-black/60 overflow-hidden">
                 <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-background/50 border border-border/60">
                   <img
                     src="/assets/profile.jpeg"
                     alt="Ashutosh Gupta"
                     className="w-full h-full object-cover object-top filter contrast-[1.05] brightness-95 hover:scale-105 transition-transform duration-700 ease-out"
                   />
-                  {/* Subtle gradient vignette at bottom */}
                   <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-80" />
-
-                  {/* Floating spec pill on image */}
                   <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-card/85 backdrop-blur-md border border-border/80">
                     <div className="flex items-center justify-between text-xs font-mono-tech">
                       <span className="text-foreground font-bold flex items-center gap-2">
@@ -172,8 +277,6 @@ export default function Hero() {
                     </div>
                   </div>
                 </div>
-
-                {/* Bottom stats row */}
                 <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-border/40 font-mono-tech text-center">
                   <div className="p-2 rounded-xl bg-secondary/40 border border-border/40">
                     <div className="text-xs text-muted-foreground">DEGREE</div>
@@ -185,7 +288,7 @@ export default function Hero() {
                   </div>
                   <div className="p-2 rounded-xl bg-secondary/40 border border-border/40">
                     <div className="text-xs text-muted-foreground">DOMAIN</div>
-                    <div className="text-xs font-bold text-emerald-400 mt-0.5">AI &amp; Data</div>
+                    <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">AI &amp; Data</div>
                   </div>
                 </div>
               </div>
@@ -193,7 +296,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Scroll Indicator */}
         <motion.div
           className="mt-14 pt-6 border-t border-border/30 flex items-center justify-end text-xs font-mono-tech text-muted-foreground"
           initial={{ opacity: 0 }}
@@ -205,7 +307,7 @@ export default function Hero() {
             className="flex items-center gap-1.5 hover:text-foreground transition-colors group"
             aria-label="Scroll down"
           >
-            <span>[0.1 TECH PROFILE]</span>
+            <span>Scroll to profile</span>
             <ArrowDown size={14} className="group-hover:translate-y-1 transition-transform" />
           </button>
         </motion.div>

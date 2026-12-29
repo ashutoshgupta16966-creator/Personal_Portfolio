@@ -1,214 +1,185 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { GraduationCap, Award, Shield, Cpu, Database } from "lucide-react";
+import { GraduationCap, MapPin, Calendar, Shield, ArrowDown, Compass } from "lucide-react";
 
-const education = [
+const milestones = [
   {
-    type: "education",
-    degree: "Bachelor of Technology (B.Tech)",
-    institution: "GL Bajaj Group of Institutions, Mathura",
+    eyebrow: "Current degree",
+    title: "Bachelor of Technology (B.Tech)",
+    subtitle: "Computer Science and Engineering",
+    organization: "GL Bajaj Group of Institutions, Mathura",
     period: "Aug 2025 — Jun 2029",
-    gpa: null,
     description:
       "Pursuing a degree in Computer Science and Engineering with a focus on Python, Data Analytics, AI/ML, and Intelligent Systems.",
     highlights: ["Python", "Data Analytics", "AI / ML", "Intelligent Systems", "React", "TypeScript"],
     icon: GraduationCap,
-    accent: "from-primary/15 to-accent/5",
-    accentBorder: "border-primary/25",
-    iconBg: "bg-primary/10 border-primary/20",
-    iconColor: "text-primary",
-    badgeColor: "bg-primary/10 text-primary border-primary/20",
+    accent: "from-primary/12 via-transparent to-accent/5",
+    iconWrap: "border-primary/25 bg-primary/10 text-primary",
+    badge: "bg-primary/10 text-primary border-primary/20",
+    dotColor: "bg-emerald-400",
+    link: null,
+  },
+  {
+    eyebrow: "Digital learning",
+    title: "TCS iON Cybersecurity Awareness",
+    subtitle: "TCS Foundation — AI for All Initiative",
+    organization: "TCS iON (MPIT - CoE / TCS Foundation)",
+    period: "Jun 2026",
+    description:
+      "Completed foundational enterprise-grade cybersecurity awareness training alongside the Generative AI Essentials track featured in the Certified showcase below.",
+    highlights: ["Cybersecurity", "TCS iON", "AI for All"],
+    icon: Shield,
+    accent: "from-accent/10 via-transparent to-primary/5",
+    iconWrap: "border-accent/25 bg-accent/10 text-accent",
+    badge: "bg-accent/10 text-accent border-accent/20",
+    dotColor: "bg-primary",
+    link: { label: "View certificates below", href: "#certificates" },
+  },
+  {
+    eyebrow: "Hands-on engineering",
+    title: "Building & Shipping Web / Data Projects",
+    subtitle: "Full-Stack Apps, AI Tools & Exploratory Data Analysis",
+    organization: "Independent Developer · GitHub & Render",
+    period: "2025 — Present",
+    description:
+      "Designed, built, and deployed projects spanning student collaboration (CampusSync), multiplayer game logic (RajaChess), civic tech (Smart Bharat), proctored quizzes (QuizFunnel), healthcare OCR (Medical Assistant), and retail sales EDA.",
+    highlights: ["React", "Node.js", "Flask", "Pandas", "Render"],
+    icon: Compass,
+    accent: "from-emerald-500/10 via-transparent to-cyan-500/5",
+    iconWrap: "border-emerald-500/25 bg-emerald-500/10 text-emerald-500 dark:text-emerald-400",
+    badge: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
+    dotColor: "bg-cyan-400",
+    link: { label: "Explore projects", href: "#projects" },
   },
 ];
-
-const certifications = [
-  {
-    type: "cert",
-    degree: "IBM Db2 TechX Summit",
-    institution: "IBM | GL Bajaj Group of Institutions, Mathura",
-    period: "Oct 2026",
-    gpa: null,
-    description:
-      "Participated in the IBM Db2 TechX Summit, a day of IBM Db2, data and AI, held on 30 October 2026 at GL Bajaj Group of Institutions, Mathura.",
-    subDetails: [
-      { label: "IBM", icon: Shield },
-      { label: "Participation Certificate", icon: Database },
-    ],
-    highlights: ["IBM Db2", "Data", "AI"],
-    icon: Award,
-    accent: "from-emerald-500/15 to-teal-500/5",
-    accentBorder: "border-emerald-400/25",
-    iconBg: "bg-emerald-500/10 border-emerald-400/20",
-    iconColor: "text-emerald-400",
-    badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
-  },
-  {
-    type: "cert",
-    degree: "Apply AI & Update Your Resume",
-    institution: "Cisco Networking Academy",
-    period: "Jun 2026",
-    gpa: null,
-    description:
-      "Certification focused on applying AI tools to real-world professional workflows. Covered modern AI fundamentals, AI-assisted career development, and resume enhancement using intelligent tools.",
-    subDetails: [
-      { label: "Cisco Networking Academy", icon: Shield },
-      { label: "Introduction to Modern AI", icon: Cpu },
-    ],
-    highlights: ["Artificial Intelligence", "Modern AI", "Cisco", "Professional Workflows"],
-    icon: Award,
-    accent: "from-blue-500/15 to-cyan-500/5",
-    accentBorder: "border-blue-400/25",
-    iconBg: "bg-blue-500/10 border-blue-400/20",
-    iconColor: "text-blue-400",
-    badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/20",
-  },
-  {
-    type: "cert",
-    degree: "TCS iON Digital Learning Certifications",
-    institution: "TCS iON (MPIT - CoE / TCS Foundation)",
-    period: "Jun 2026",
-    gpa: null,
-    description:
-      "Dual certification program under the TCS Foundation \"AI for All\" initiative covering foundational GenAI concepts and enterprise-grade cybersecurity awareness practices.",
-    subDetails: [
-      { label: "Cybersecurity Awareness", icon: Shield },
-      { label: "GenAI Essentials", icon: Cpu },
-    ],
-    highlights: ["Generative AI", "Cybersecurity", "TCS iON", "AI for All"],
-    icon: Award,
-    accent: "from-violet-500/15 to-purple-500/5",
-    accentBorder: "border-violet-400/25",
-    iconBg: "bg-violet-500/10 border-violet-400/20",
-    iconColor: "text-violet-400",
-    badgeColor: "bg-violet-500/10 text-violet-400 border-violet-500/20",
-  },
-];
-
-type Entry = typeof education[0] | typeof certifications[0];
-
-function TimelineCard({ entry, i, inView }: { entry: Entry; i: number; inView: boolean }) {
-  const Icon = entry.icon;
-  const hasSub = "subDetails" in entry && entry.subDetails;
-
-  return (
-    <motion.div
-      key={entry.degree}
-      initial={{ opacity: 0, x: -24 }}
-      animate={inView ? { opacity: 1, x: 0 } : {}}
-      transition={{ duration: 0.55, delay: 0.1 + i * 0.12 }}
-      data-testid={`card-education-${i}`}
-      className="relative md:pl-20"
-    >
-      {/* Side icon */}
-      <div className={`hidden md:flex absolute left-0 top-6 w-14 h-14 rounded-2xl border items-center justify-center ${entry.iconBg} backdrop-blur-md shadow-lg shadow-black/20`}>
-        <Icon size={20} className={entry.iconColor} />
-      </div>
-
-      <div className={`rounded-2xl border ${entry.accentBorder} bg-card/75 backdrop-blur-md p-6 md:p-7 hover:shadow-xl hover:border-primary/40 transition-all relative overflow-hidden`}>
-        {/* Subtle bg gradient */}
-        <div className={`absolute inset-0 bg-gradient-to-br ${entry.accent} opacity-40`} />
-
-        <div className="relative">
-          <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-            <div>
-              <h3 className="text-lg font-black leading-tight text-foreground">{entry.degree}</h3>
-              <p className={`font-mono-tech font-semibold text-xs mt-1 ${entry.iconColor}`}>{entry.institution}</p>
-            </div>
-            <span className={`font-mono-tech text-xs font-bold px-3 py-1 rounded-full border shrink-0 ${entry.badgeColor}`}>
-              {entry.period}
-            </span>
-          </div>
-
-          {/* Sub-details pills for certs */}
-          {hasSub && (
-            <div className="flex flex-wrap gap-2 mb-3 font-mono-tech">
-              {(entry as typeof certifications[0]).subDetails.map(({ label, icon: SubIcon }) => (
-                <span
-                  key={label}
-                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg border border-border bg-background/70 text-muted-foreground font-medium"
-                >
-                  <SubIcon size={11} className={entry.iconColor} />
-                  {label}
-                </span>
-              ))}
-            </div>
-          )}
-
-          <p className="text-sm text-muted-foreground leading-relaxed mb-4">{entry.description}</p>
-
-          <div className="flex flex-wrap gap-1.5 font-mono-tech">
-            {entry.highlights.map((h) => (
-              <span
-                key={h}
-                className="text-xs px-2.5 py-1 rounded-md bg-secondary/80 text-secondary-foreground border border-border/80"
-              >
-                {h}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
 
 export default function Education() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const timelineRef = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(sectionRef, { once: true, amount: "some" });
+  const reduce = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 0.82", "end 0.55"],
+  });
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   return (
-    <section id="education" className="py-24 relative" ref={ref}>
+    <section id="education" className="py-24 relative" ref={sectionRef}>
       <div className="max-w-4xl mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
+          initial={reduce ? false : { y: 18 }}
+          animate={inView ? { y: 0 } : undefined}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="mb-14"
         >
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
-            <span className="text-muted-foreground font-normal">DEGREE &amp; CREDENTIALS</span>
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
-            Academic Background
+          <p className="font-mono-tech text-xs text-muted-foreground uppercase tracking-[0.22em] mb-3">
+            Degree &amp; journey
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground text-balance">
+            Academic journey
           </h2>
-          <p className="mt-3 text-muted-foreground max-w-xl text-sm sm:text-base">
-            B.Tech CSE degree in progress alongside industry certifications from Cisco Networking Academy and TCS iON.
+          <p className="mt-3 text-muted-foreground max-w-xl text-sm sm:text-base leading-relaxed">
+            B.Tech CSE in progress alongside practical learning, security foundations, and deployed software projects.
           </p>
         </motion.div>
 
-        {/* Education Item */}
-        <div className="relative mb-12">
-          <div className="absolute left-7 top-0 bottom-0 w-px bg-border/60 hidden md:block" />
-          <div className="space-y-8">
-            {education.map((entry, i) => (
-              <TimelineCard key={entry.degree} entry={entry} i={i} inView={inView} />
-            ))}
+        <div ref={timelineRef} className="relative">
+          {/* Scroll-linked vertical progress rail */}
+          <div
+            className="absolute left-[27px] top-4 bottom-4 w-px bg-border/70 hidden md:block"
+            aria-hidden="true"
+          >
+            <motion.div
+              className="absolute top-0 left-0 w-full h-full origin-top bg-gradient-to-b from-primary via-accent to-emerald-400"
+              style={reduce ? { scaleY: 1 } : { scaleY: lineScale }}
+            />
           </div>
-        </div>
 
-        {/* Certifications header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex items-center gap-3 mb-8"
-        >
-          <div className="flex-1 h-px bg-border/60" />
-          <span className="font-mono-tech text-xs font-bold tracking-widest uppercase text-muted-foreground flex items-center gap-2">
-            <Award size={13} className="text-primary" />
-            Verified Industry Certifications
-          </span>
-          <div className="flex-1 h-px bg-border/60" />
-        </motion.div>
-
-        {/* Certifications Items */}
-        <div className="relative">
-          <div className="absolute left-7 top-0 bottom-0 w-px bg-border/60 hidden md:block" />
           <div className="space-y-8">
-            {certifications.map((entry, i) => (
-              <TimelineCard key={entry.degree} entry={entry} i={education.length + i} inView={inView} />
-            ))}
+            {milestones.map((entry, i) => {
+              const Icon = entry.icon;
+              return (
+                <motion.article
+                  key={entry.title}
+                  initial={reduce ? false : { x: -16, y: 10 }}
+                  whileInView={{ x: 0, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.5, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  data-testid={`card-education-${i}`}
+                  className="relative md:pl-20"
+                >
+                  <div
+                    className={`hidden md:flex absolute left-0 top-6 w-14 h-14 rounded-2xl border backdrop-blur-md items-center justify-center shadow-lg shadow-black/10 ${entry.iconWrap}`}
+                  >
+                    <Icon size={21} />
+                    <span
+                      className={`absolute -right-1 -top-1 w-2.5 h-2.5 rounded-full border-2 border-background ${entry.dotColor}`}
+                    />
+                  </div>
+
+                  <div className="rounded-2xl border border-border/80 bg-card/80 backdrop-blur-md p-6 md:p-7 hover:shadow-xl hover:border-primary/40 transition-[border-color,box-shadow] duration-300 relative overflow-hidden">
+                    <div className={`absolute inset-0 bg-gradient-to-br ${entry.accent} pointer-events-none`} />
+                    <div className="relative">
+                      <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                        <div className="min-w-0">
+                          <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-muted-foreground mb-1.5">
+                            {entry.eyebrow}
+                          </p>
+                          <h3 className="text-xl font-black leading-tight text-foreground text-balance">
+                            {entry.title}
+                          </h3>
+                          <p className="text-sm text-muted-foreground mt-1">{entry.subtitle}</p>
+                        </div>
+                        <span
+                          className={`font-mono-tech text-xs font-bold px-3 py-1.5 rounded-full border shrink-0 inline-flex items-center gap-1.5 tabular-nums ${entry.badge}`}
+                        >
+                          <Calendar size={12} />
+                          {entry.period}
+                        </span>
+                      </div>
+
+                      <p className="font-mono-tech text-xs text-muted-foreground mb-4 inline-flex items-center gap-2">
+                        <MapPin size={13} className="text-primary shrink-0" />
+                        <span>{entry.organization}</span>
+                      </p>
+
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-5 max-w-2xl">
+                        {entry.description}
+                      </p>
+
+                      <div className="flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex flex-wrap gap-1.5 font-mono-tech">
+                          {entry.highlights.map((h) => (
+                            <span
+                              key={h}
+                              className="text-xs px-2.5 py-1 rounded-md bg-secondary/80 text-secondary-foreground border border-border/80"
+                            >
+                              {h}
+                            </span>
+                          ))}
+                        </div>
+
+                        {entry.link && (
+                          <a
+                            href={entry.link.href}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              document.getElementById(entry.link!.href.slice(1))?.scrollIntoView({ behavior: "smooth" });
+                            }}
+                            className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-primary hover:underline shrink-0"
+                          >
+                            {entry.link.label}
+                            <ArrowDown size={13} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </div>

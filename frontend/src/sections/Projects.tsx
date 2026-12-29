@@ -1,8 +1,7 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Github, ExternalLink, ArrowUpRight, X, ChevronRight, Gamepad2, BarChart3, Globe, Layers, HelpCircle, Stethoscope } from "lucide-react";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useRef, useState, useEffect, useCallback } from "react";
+import { Github, ExternalLink, ArrowUpRight, X, ChevronLeft, ChevronRight, Gamepad2, BarChart3, Globe, Layers, HelpCircle, Stethoscope } from "lucide-react";
 
 interface Project {
   id: string;
@@ -96,438 +95,493 @@ const projects: Project[] = [
     description:
       "A civic-tech web application featuring an AI Companion, real-time civic issue tracker, and document assistant.",
     longDescription:
-      "Smart Bharat is a civic-tech application designed to simplify reporting and reviewing public complaints. It features an AI Companion chatbot for user assistance, an issue tracking dashboard for real-time complaint status updates, and a document review assistant for municipal guidelines.",
-    tags: ["React", "TypeScript", "Vite", "AI Integration", "Tailwind CSS"],
-    accent: "from-emerald-500/20 to-teal-500/10",
-    accentBorder: "border-emerald-400/25",
-    accentIcon: "text-emerald-400",
-    githubUrl: "https://github.com/ashutoshgupta16966-creator/Smart_Bharat---Civic-Companion",
-    liveUrl: "https://smart-bharat-civic-companion-1.onrender.com",
-    status: "Civic Tech / Web App",
+      "Smart Bharat is a full-stack civic tech platform that empowers Indian citizens to resolve everyday issues with AI-assisted guidance. It combines an intelligent chatbot companion, a real-time civic issue tracker, and a smart document assistant to simplify government and civic processes.",
+    tags: ["Node.js", "Express.js", "EJS", "JavaScript", "CSS3"],
+    accent: "from-orange-500/20 to-red-500/10",
+    accentBorder: "border-orange-400/25",
+    accentIcon: "text-orange-400",
+    githubUrl: "https://github.com/ashutoshgupta16966-creator/smart-bharat",
+    liveUrl: "https://smart-bharat-q3xr.onrender.com",
+    status: "Web Application",
     icon: Globe,
     features: [
-      "AI Companion chatbot for civic issue reporting guidance",
-      "Real-time issue status tracker with status badges",
-      "Document review assistant for municipal guidelines",
-      "Interactive dashboard layout with filterable complaint cards",
-      "Built with React, TypeScript, Vite, and Tailwind CSS",
+      "AI-powered civic companion chatbot",
+      "Real-time civic issue tracking and reporting",
+      "Document assistant for common civic procedures",
+      "Node.js + Express backend with EJS templating",
+      "Clean, accessible citizen-first UI",
     ],
     structure: [
-      { path: "src/App.tsx", desc: "Root application shell" },
-      { path: "src/components/", desc: "Dashboard UI components" },
-      { path: "src/sections/", desc: "Feature section views" },
-      { path: "src/lib/ai.ts", desc: "AI assistant integration module" },
+      { path: "server.js", desc: "Express server entry point" },
+      { path: "views/", desc: "EJS templates for all pages" },
+      { path: "public/", desc: "CSS, JS, and static assets" },
+      { path: "routes/", desc: "API and page routing" },
     ],
   },
   {
     id: "quizfunnel",
-    categoryTag: "AI Funnels & Evaluation",
-    title: "QuizFunnel — AI-Powered Quiz Platform",
-    tagline: "Interactive Quiz Funnels & Assessment System",
+    categoryTag: "Assessment & Real-Time",
+    title: "QuizFunnel — Online Quiz Platform",
+    tagline: "Anti-Cheat Assessment Platform for Assessments",
     description:
-      "Interactive, AI-driven quiz creation and execution platform supporting custom quiz funnels, timers, and real-time response evaluation.",
+      "A browser-based MCQ quiz application with an anti-cheat test engine, tab-switch detection, and real-time webcam proctoring.",
     longDescription:
-      "QuizFunnel is an interactive, AI-driven quiz creation and execution platform. It supports dynamic quiz generation, customizable funnels across difficulty levels, real-time response evaluation, countdown timers, and comprehensive performance analytics.",
-    tags: ["React", "Node.js", "Express", "AI Integration", "Tailwind CSS"],
+      "QuizFunnel is a full-stack online quiz platform engineered for fair and secure assessments. Built with vanilla JavaScript on the frontend and a lightweight Node.js backend, it features randomized question pools, instant scoring, and a responsive interface. It deploys a strict Test Mode that integrates real-time face-tracking via WebRTC and auto-submits on violations.",
+    tags: ["HTML5", "CSS3", "JavaScript", "Node.js", "WebRTC"],
     accent: "from-violet-500/20 to-purple-500/10",
     accentBorder: "border-violet-400/25",
     accentIcon: "text-violet-400",
     githubUrl: "https://github.com/ashutoshgupta16966-creator/QuizFunnel",
-    liveUrl: "https://quiz-funnel-6xzg.onrender.com/",
-    status: "Full-Stack / AI Web App",
+    liveUrl: "https://quizfunnel.onrender.com",
+    status: "Full-Stack Web App",
     icon: HelpCircle,
     features: [
-      "Customizable quiz funnels with countdown timers and transitions",
-      "AI-driven dynamic question generation and difficulty scaling",
-      "Real-time answer scoring and performance analytics breakdown",
-      "Attempt history tracking accuracy percentage and completion times",
-      "Full-stack architecture built with React, Node.js, Express & Tailwind CSS",
+      "Multiple-choice question engine with instant feedback",
+      "Randomized question selection and score tracking",
+      "Anti-cheat: Tab-switch detection & auto-submission",
+      "Live webcam proctoring with face-tracking warnings",
+      "Secure Admin Panel & student result dashboard",
     ],
     structure: [
-      { path: "client/src/", desc: "Interactive quiz flow UI and state management" },
-      { path: "client/src/components/", desc: "Quiz player, timers & analytics modal" },
-      { path: "server/routes/", desc: "Express API endpoints & quiz evaluation" },
-      { path: "server/services/", desc: "AI question generation service" },
+      { path: "server.js", desc: "Node.js Express server" },
+      { path: "public/index.html", desc: "Main quiz interface" },
+      { path: "public/script.js", desc: "Quiz logic & anti-cheat engine" },
+      { path: "public/style.css", desc: "Styles & responsive layout" },
+      { path: "public/questions.json", desc: "Question bank data" },
     ],
   },
   {
     id: "medical-assistant",
-    categoryTag: "Healthcare AI & Vision",
-    title: "Medical Assistant — AI Healthcare Companion",
-    tagline: "Gemini Vision Prescription & Health Scanner",
+    categoryTag: "Healthcare & AI",
+    title: "AI-Powered Medical Assistant",
+    tagline: "Prescription Analysis & Medicine Comparison Tool",
     description:
-      "Intelligent medical assistant leveraging AI and Gemini vision models to analyze medical queries, image inputs, and provide interactive health insights with speech support.",
+      "A full-stack healthcare web application designed to help users understand prescriptions using OCR, AI alternatives, and price comparison.",
     longDescription:
-      "Medical Assistant turns medicine strips, prescription labels, and lab reports into clear, plain-language guidance. Powered by Google Gemini vision models and Express, it features automated expiry-risk detection, bilingual (English/Hindi) insights, interactive health symptom consultation, and speech support.",
-    tags: ["React", "TypeScript", "Gemini AI", "Express", "Node.js"],
-    accent: "from-rose-500/20 to-red-500/10",
+      "The AI-Powered Medical Assistant is a functional healthcare tool. It uses Optical Character Recognition (OCR) to parse prescription images, matches them against a local dataset of medicines, and leverages AI to suggest generic alternatives and compare market prices, including a store locator feature.",
+    tags: ["Flask", "Python", "JavaScript", "Tesseract OCR", "Pandas"],
+    accent: "from-rose-500/20 to-pink-500/10",
     accentBorder: "border-rose-400/25",
     accentIcon: "text-rose-400",
-    githubUrl: "https://github.com/ashutoshgupta16966-creator/Medical_Assistant",
-    liveUrl: "https://medical-assistant-lfky.onrender.com",
-    status: "Healthcare AI / Web App",
+    githubUrl: "https://github.com/ashutoshgupta16966-creator/AI-Powered-Medical-Assistant",
+    liveUrl: "https://ai-powered-medical-assistant-7ra9.onrender.com/",
+    status: "AI & Healthcare Tool",
     icon: Stethoscope,
     features: [
-      "Vision analysis of medicine strips and lab reports using Gemini Vision",
-      "Automated expiry-risk classification with color-coded safety tiers",
-      "Bilingual health guidance with English and Hindi language support",
-      "Interactive health assistant chat with clinical red-flag safety disclaimers",
-      "Voice/speech support and modern responsive interface built with React & Tailwind CSS",
+      "Prescription image scanning using OCR (Tesseract)",
+      "AI-based alternative medicine suggestions",
+      "Medicine price comparison across brands",
+      "Nearby medical store locator interface",
+      "Clean Flask backend + responsive JS frontend",
     ],
     structure: [
-      { path: "artifacts/medical-assistant/", desc: "React + TypeScript frontend application" },
-      { path: "artifacts/api-server/", desc: "Express 5 backend with Gemini Vision routes" },
-      { path: "lib/api-spec/", desc: "OpenAPI specification source of truth" },
-      { path: "lib/api-zod/", desc: "Zod schemas for runtime request validation" },
+      { path: "app.py", desc: "Main Flask application routing" },
+      { path: "ocr.py", desc: "Tesseract OCR extraction logic" },
+      { path: "ai_engine.py", desc: "AI alternatives and matching engine" },
+      { path: "templates/", desc: "Frontend HTML/CSS/JS templates" },
     ],
   },
   {
     id: "eda-tool",
-    categoryTag: "Data Science & Pipeline",
+    categoryTag: "Data Analytics",
     title: "Exploratory Data Analysis Tool",
-    tagline: "Data Cleaning, Feature Engineering & Visualization Pipeline",
+    tagline: "Retail Sales Analytics — Python & Pandas",
     description:
-      "A comprehensive Python and Google Colab EDA pipeline for structured dataset processing and statistical chart generation.",
+      "A structured EDA project analyzing retail sales data. Covers data cleaning, univariate/bivariate analysis, and trend visualization.",
     longDescription:
-      "A data science project delivering an end-to-end exploratory data analysis pipeline built in Python and Google Colab. Covers automated data cleaning, missing value imputations, feature engineering, and statistical chart generation to uncover meaningful insights.",
-    tags: ["Python", "Google Colab", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
-    accent: "from-blue-500/20 to-sky-500/10",
-    accentBorder: "border-blue-400/25",
-    accentIcon: "text-blue-400",
-    githubUrl: "https://github.com/ashutoshgupta16966-creator/Exploratory_Data_Analysis",
-    status: "Data Science / EDA",
+      "A comprehensive data analytics project built in Python that demonstrates a full exploratory data analysis workflow on retail sales data. The project covers data loading and inspection, missing value handling, univariate and bivariate analysis, and time-based trend visualizations.",
+    tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Jupyter"],
+    accent: "from-emerald-500/20 to-teal-500/10",
+    accentBorder: "border-emerald-400/25",
+    accentIcon: "text-emerald-400",
+    githubUrl: "https://github.com/ashutoshgupta16966-creator/exploratory-data-analysis-tool",
+    status: "Data Analytics Project",
     icon: BarChart3,
     features: [
-      "Automated data cleaning & missing value handling",
-      "Feature engineering & statistical data aggregation",
-      "Distribution heatmaps, scatter plots, and trend charts",
-      "Modular Python script / Jupyter notebook design",
-      "Exportable charts and data summary tables",
+      "Data loading, inspection, and quality assessment",
+      "Missing value detection and data cleaning pipeline",
+      "Univariate analysis: distributions and summary statistics",
+      "Bivariate analysis: category vs. sales, correlations",
+      "Time-based sales trend visualization with Matplotlib",
     ],
     structure: [
-      { path: "EDA_Notebook.ipynb", desc: "Main Jupyter analysis notebook" },
-      { path: "data/", desc: "Raw and processed datasets" },
-      { path: "outputs/", desc: "Generated charts and statistical outputs" },
+      { path: "eda_analysis.ipynb", desc: "Main Jupyter notebook" },
+      { path: "data/retail_sales.csv", desc: "Raw dataset" },
+      { path: "images/", desc: "Exported plot images" },
     ],
   },
 ];
 
-interface ProjectModalProps {
-  project: Project;
-  onClose: () => void;
-}
-
-function ProjectModal({ project, onClose }: ProjectModalProps) {
+function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const Icon = project.icon;
   return (
-    <AnimatePresence>
+    <motion.div
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
       <motion.div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
+        className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/10 bg-card shadow-2xl"
+        initial={{ scale: 0.94, y: 24 }}
+        animate={{ scale: 1, y: 0 }}
+        exit={{ scale: 0.94, y: 24 }}
+        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        onClick={(e) => e.stopPropagation()}
       >
-        {/* Backdrop */}
-        <motion.div
-          className="absolute inset-0 bg-background/85 backdrop-blur-xl"
-          onClick={onClose}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-        />
-
-        {/* Modal panel */}
-        <motion.div
-          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/15 bg-card/95 shadow-2xl shadow-black/80 z-10 font-sans"
-          initial={{ opacity: 0, y: 40, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.97 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-        >
-          {/* Header gradient stripe */}
-          <div className={`absolute top-0 left-0 right-0 h-1 rounded-t-3xl bg-gradient-to-r ${project.accent.replace("/20", "/80").replace("/10", "/60")}`} />
-
-          <div className="p-7 md:p-9">
-            {/* Top bar with tech tags */}
-            <div className="flex items-start justify-between mb-6">
-              <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-2xl border border-border bg-gradient-to-br ${project.accent} flex items-center justify-center`}>
-                  <Icon size={22} className={project.accentIcon} />
-                </div>
-                <div>
-                  <div className="font-mono-tech text-xs text-primary font-bold">{project.categoryTag}</div>
-                  <h2 className="text-xl md:text-2xl font-black text-foreground">{project.title}</h2>
-                  <p className="text-xs text-muted-foreground mt-0.5">{project.tagline}</p>
-                </div>
-              </div>
-              <button
-                onClick={onClose}
-                className="w-9 h-9 rounded-xl border border-border bg-secondary flex items-center justify-center hover:bg-destructive/10 hover:border-destructive/30 hover:text-destructive transition-all shrink-0"
-                aria-label="Close"
-              >
-                <X size={16} />
-              </button>
+        <div className={`p-7 rounded-t-3xl bg-gradient-to-br ${project.accent} border-b border-border/40 relative overflow-hidden`}>
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-background/70 border border-border/80 flex items-center justify-center text-muted-foreground hover:text-foreground transition-all z-10"
+            aria-label="Close modal"
+          >
+            <X size={15} />
+          </button>
+          <div className="flex items-center gap-4 relative">
+            <div className="w-14 h-14 rounded-2xl bg-background/70 border border-border/60 flex items-center justify-center shrink-0">
+              <Icon size={24} className={project.accentIcon} />
             </div>
+            <div>
+              <p className="font-mono-tech text-[10px] text-muted-foreground mb-1 uppercase tracking-wider">{project.categoryTag}</p>
+              <h3 className="text-xl font-black text-foreground">{project.title}</h3>
+              <p className="text-sm text-muted-foreground">{project.tagline}</p>
+            </div>
+          </div>
+        </div>
 
-            {/* Description */}
-            <p className="text-sm text-muted-foreground leading-relaxed mb-7">
-              {project.longDescription}
-            </p>
-
-            {/* Tech tags */}
-            <div className="flex flex-wrap gap-2 mb-7 font-mono-tech">
+        <div className="p-7 space-y-6">
+          <div>
+            <h4 className="font-mono-tech font-bold mb-2 text-foreground text-xs uppercase tracking-wider">Overview</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed">{project.longDescription}</p>
+          </div>
+          <div>
+            <h4 className="font-mono-tech font-bold mb-3 text-foreground text-xs uppercase tracking-wider">Key Features</h4>
+            <ul className="space-y-2">
+              {project.features.map((f) => (
+                <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                  <span className={`mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${project.accentIcon.replace("text-", "bg-")}`} />
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+          {project.structure && (
+            <div>
+              <h4 className="font-mono-tech font-bold mb-3 text-foreground text-xs uppercase tracking-wider">Project Structure</h4>
+              <div className="rounded-xl border border-border bg-secondary/30 overflow-hidden font-mono-tech text-xs">
+                {project.structure.map(({ path, desc }, i) => (
+                  <div key={path} className={`flex items-start gap-4 px-4 py-2.5 ${i !== 0 ? "border-t border-border/70" : ""}`}>
+                    <span className="text-primary shrink-0 min-w-[180px]">{path}</span>
+                    <span className="text-muted-foreground">{desc}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          <div>
+            <h4 className="font-mono-tech font-bold mb-2 text-foreground text-xs uppercase tracking-wider">Tech Stack</h4>
+            <div className="flex flex-wrap gap-2 font-mono-tech">
               {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-2.5 py-1 rounded-lg bg-secondary border border-border font-medium"
-                >
+                <span key={tag} className="text-xs px-2.5 py-1 rounded-md bg-secondary text-secondary-foreground border border-border/80">
                   {tag}
                 </span>
               ))}
             </div>
-
-            {/* Features */}
-            <div className="mb-7">
-              <ul className="space-y-2">
-                {project.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
-                    <ChevronRight size={14} className={`${project.accentIcon} mt-0.5 shrink-0`} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Code structure */}
-            {project.structure && (
-              <div className="mb-7">
-                <div className="rounded-xl border border-border bg-background overflow-hidden font-mono-tech text-xs">
-                  {project.structure.map(({ path, desc }, i) => (
-                    <div
-                      key={path}
-                      className={`flex items-center gap-3 px-4 py-2.5 ${i !== project.structure!.length - 1 ? "border-b border-border/60" : ""}`}
-                    >
-                      <span className="text-primary/70">├─</span>
-                      <span className="text-foreground font-semibold">{path}</span>
-                      <span className="text-muted-foreground ml-auto text-right">{desc}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Action buttons */}
-            <div className="flex flex-wrap gap-3 pt-2 font-mono-tech">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-md shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-0.5"
-              >
-                <Github size={15} />
-                Source Code
-              </a>
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-secondary text-secondary-foreground border border-border hover:bg-secondary/80 hover:border-primary/30 transition-all hover:-translate-y-0.5"
-                >
-                  <ExternalLink size={15} />
-                  Live Demo
-                </a>
-              )}
-            </div>
           </div>
-        </motion.div>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-mono-tech font-bold hover:opacity-90 transition-opacity">
+              <Github size={14} /> Source Code <ExternalLink size={11} />
+            </a>
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-mono-tech font-bold hover:bg-emerald-500/20 transition-colors">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-indicator" /> Live Demo <ExternalLink size={11} />
+              </a>
+            )}
+          </div>
+        </div>
       </motion.div>
-    </AnimatePresence>
-  );
-}
-
-/* ─── Animated Card Wrapper ─────────────────────────────────────── */
-interface AnimatedCardProps {
-  children: React.ReactNode;
-  index: number;
-  project: Project;
-  onClick: () => void;
-}
-
-function AnimatedCard({ children, index, project, onClick }: AnimatedCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const isMobile = useIsMobile();
-  const isInView = useInView(cardRef, {
-    once: true,
-    margin: isMobile ? "-20px" : "-50px",
-  });
-
-  const yOffset = isMobile ? 32 : 44;
-  const xOffset = isMobile ? 0 : (index % 2 === 0 ? -14 : 14);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isMobile) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
-    e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
-  };
-
-  return (
-    <motion.div
-      ref={cardRef}
-      initial={{ opacity: 0, y: yOffset, x: xOffset, scale: 0.98 }}
-      animate={
-        isInView
-          ? { opacity: 1, y: 0, x: 0, scale: 1 }
-          : { opacity: 0, y: yOffset, x: xOffset, scale: 0.98 }
-      }
-      transition={{
-        duration: 0.65,
-        delay: isMobile ? 0.05 : 0.05 + (index % 2) * 0.12,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      whileHover={{
-        y: isMobile ? 0 : -8,
-        scale: isMobile ? 1 : 1.015,
-        transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
-      }}
-      whileTap={{ scale: 0.985, transition: { duration: 0.12 } }}
-      data-testid={`card-project-${index}`}
-      onClick={onClick}
-      onMouseMove={handleMouseMove}
-      className={`project-card group relative rounded-2xl border ${project.accentBorder} bg-card/80 backdrop-blur-md overflow-hidden cursor-pointer will-change-transform shadow-lg shadow-black/30`}
-      style={{ transformStyle: "preserve-3d" }}
-    >
-      {children}
     </motion.div>
   );
 }
 
 export default function Projects() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const inView = useInView(sectionRef, { once: true, amount: "some" });
+  const reduce = useReducedMotion();
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [selected, setSelected] = useState<Project | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartX = useRef<number | null>(null);
+  const dragDist = useRef(0);
+
+  const count = projects.length;
+
+  const goTo = useCallback(
+    (index: number) => {
+      setActiveIndex(((index % count) + count) % count);
+    },
+    [count]
+  );
+
+  const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
+  const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
+
+  useEffect(() => {
+    if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [selected]);
+
+  const handleStageKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (selected) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    }
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Allow direct clicks on links/buttons inside cards without hijacking drag
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    if (e.button > 0) return;
+    dragStartX.current = e.clientX;
+    dragDist.current = 0;
+    setIsDragging(true);
+  };
+
+  useEffect(() => {
+    if (!isDragging) return;
+    const onMove = (e: PointerEvent) => {
+      if (dragStartX.current === null) return;
+      const dx = e.clientX - dragStartX.current;
+      dragDist.current = Math.max(dragDist.current, Math.abs(dx));
+      setDragOffset(Math.max(-140, Math.min(140, dx)));
+    };
+    const onUp = (e: PointerEvent) => {
+      if (dragStartX.current !== null) {
+        const dx = e.clientX - dragStartX.current;
+        if (dx > 50) prev();
+        else if (dx < -50) next();
+      }
+      dragStartX.current = null;
+      setDragOffset(0);
+      setIsDragging(false);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, [isDragging, prev, next]);
+
+  // Signed shortest offset from active index for circular coverflow
+  const getOffset = (i: number) => {
+    let diff = i - activeIndex;
+    if (diff > count / 2) diff -= count;
+    if (diff < -count / 2) diff += count;
+    return diff;
+  };
 
   return (
-    <section id="projects" className="py-24 relative" ref={ref}>
-      {/* Project Detail Modal */}
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
-
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="py-24 relative"
+      style={{ overflowX: "clip" }}
+    >
       <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="mb-14"
+          initial={reduce ? false : { y: 16 }}
+          animate={inView ? { y: 0 } : undefined}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8 sm:mb-12"
         >
-          <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
-            <span className="text-muted-foreground font-normal">PRODUCTION REPOSITORIES</span>
+          <div>
+            <p className="font-mono-tech text-xs text-muted-foreground uppercase tracking-[0.22em] mb-3">
+              Selected builds
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground text-balance">
+              Things I&apos;ve Built
+            </h2>
+            <p className="mt-3 text-muted-foreground max-w-xl text-sm sm:text-base leading-relaxed">
+              Swipe, drag, or use arrow keys to browse all {count} shipped projects and open full specs.
+            </p>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground">
-            Things I've Built
-          </h2>
-          <p className="mt-3 text-muted-foreground max-w-xl text-sm sm:text-base">
-            Real projects — student workspaces, chess engines, civic platforms, web apps, and data analytics pipelines. Click any card to inspect code structure and specs.
-          </p>
+
+          <div className="flex items-center gap-2.5 font-mono-tech shrink-0">
+            <span className="text-xs text-muted-foreground tabular-nums mr-1">
+              <span className="text-primary font-bold">{String(activeIndex + 1).padStart(2, "0")}</span>
+              <span className="mx-1.5 text-border">/</span>
+              <span>{String(count).padStart(2, "0")}</span>
+            </span>
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous project"
+              className="w-10 h-10 rounded-full border border-border/80 bg-card/80 backdrop-blur-md text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors inline-flex items-center justify-center"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next project"
+              className="w-10 h-10 rounded-full border border-border/80 bg-card/80 backdrop-blur-md text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors inline-flex items-center justify-center"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </motion.div>
 
-        {/* 2-Column Responsive Grid */}
-        <div className="grid md:grid-cols-2 gap-6">
+        {/* 3D Depth Coverflow Stage */}
+        <div
+          tabIndex={0}
+          onKeyDown={handleStageKeyDown}
+          onPointerDown={handlePointerDown}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Projects coverflow slider"
+          className="relative mx-auto w-full min-h-[410px] sm:min-h-[440px] flex items-center justify-center select-none rounded-3xl focus-visible:outline-2 focus-visible:outline-primary"
+          style={{
+            perspective: "1300px",
+            touchAction: "pan-y",
+            cursor: isDragging ? "grabbing" : "grab",
+          }}
+        >
           {projects.map((project, i) => {
             const Icon = project.icon;
+            const offset = getOffset(i);
+            const absOffset = Math.abs(offset);
+            const isCenter = offset === 0;
+            const isVisible = absOffset <= 2;
+
+            // Responsive GPU-only transform values (no layout thrashing)
+            const xBase = offset * 62; // percentage shift
+            const dragPct = isDragging ? (dragOffset / 420) * 18 : 0;
+            const translateZ = -absOffset * 130;
+            const rotateY = reduce ? 0 : offset * -20;
+            const scale = isCenter ? 1 : absOffset === 1 ? 0.86 : 0.72;
+            const opacity = !isVisible ? 0 : isCenter ? 1 : absOffset === 1 ? 0.62 : 0.25;
+            const zIndex = 30 - absOffset * 10;
+
             return (
-              <AnimatedCard
+              <article
                 key={project.id}
-                index={i}
-                project={project}
-                onClick={() => setSelectedProject(project)}
+                onClick={() => {
+                  if (dragDist.current > 8) return;
+                  if (!isCenter) goTo(i);
+                }}
+                aria-hidden={!isVisible}
+                data-testid={`card-project-${project.id}`}
+                className={`group project-card absolute w-[min(92vw,540px)] rounded-3xl border bg-card/90 backdrop-blur-xl overflow-hidden flex flex-col justify-between ${
+                  isCenter
+                    ? "border-primary/40 shadow-2xl shadow-black/25 dark:shadow-black/65"
+                    : "border-border/70 shadow-xl shadow-black/15 dark:shadow-black/45"
+                } ${!isVisible ? "pointer-events-none" : ""}`}
+                style={{
+                  minHeight: "360px",
+                  transform: `translate3d(${xBase + dragPct}%, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                  opacity,
+                  zIndex,
+                  transition: isDragging
+                    ? "none"
+                    : reduce
+                      ? "opacity 200ms ease"
+                      : "transform 580ms cubic-bezier(0.16, 1, 0.3, 1), opacity 420ms ease, border-color 300ms ease",
+                  willChange: "transform, opacity",
+                }}
               >
-                {/* Gradient background */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-40 transition-opacity duration-500 group-hover:opacity-75`} />
+                {/* Theme-matched subtle tint */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${project.accent} opacity-45 pointer-events-none`} />
+                <div className="project-card-shimmer absolute inset-0 rounded-3xl pointer-events-none" />
 
-                {/* Hover spotlight glow overlay */}
-                <div className="project-card-glow absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-                {/* Shimmer sweep on hover */}
-                <div className="project-card-shimmer absolute inset-0 rounded-2xl pointer-events-none" />
-
-                <div className="relative p-7 flex flex-col h-full justify-between">
+                <div className="relative p-5 sm:p-8 flex flex-col flex-1 justify-between gap-5 sm:gap-6">
                   <div>
-                    {/* Top bar with technical badges */}
-                    <div className="flex items-center justify-between pb-3 mb-4 border-b border-border/50 font-mono-tech text-xs">
-                      <div className="flex items-center gap-2">
-                        <span className="text-muted-foreground">{project.categoryTag}</span>
-                      </div>
-                      <span className="px-2 py-0.5 rounded-full bg-secondary/80 border border-border/80 text-[10px] font-bold text-muted-foreground">
+                    {/* Top metadata */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-border/60 font-mono-tech text-xs">
+                      <span className="text-muted-foreground">{project.categoryTag}</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-secondary/90 border border-border/80 text-[10px] font-bold text-muted-foreground">
                         {project.status}
                       </span>
                     </div>
 
-                    {/* Project Title + Icon */}
-                    <div className="flex items-start gap-3.5 mb-3">
-                      <div className="w-10 h-10 rounded-xl border border-border/60 bg-background/70 flex items-center justify-center shrink-0 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-3">
-                        <Icon size={18} className={`${project.accentIcon} transition-all duration-500 group-hover:drop-shadow-[0_0_8px_currentColor]`} />
+                    {/* Title block */}
+                    <div className="flex items-start gap-4 mb-4">
+                      <div className="w-12 h-12 rounded-2xl border border-border/70 bg-background/80 flex items-center justify-center shrink-0">
+                        <Icon size={21} className={project.accentIcon} />
                       </div>
-                      <div>
-                        <h3 className="text-lg font-black leading-tight text-foreground group-hover:text-primary transition-colors">
+                      <div className="min-w-0">
+                        <h3 className="text-xl sm:text-2xl font-black leading-tight text-foreground text-balance">
                           {project.title}
                         </h3>
-                        <p className="text-xs text-muted-foreground mt-0.5 font-mono-tech">
+                        <p className="text-xs text-muted-foreground mt-1 font-mono-tech">
                           {project.tagline}
                         </p>
                       </div>
                     </div>
 
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+                    <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed mb-5">
                       {project.description}
                     </p>
 
-                    {/* Tech tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-6 font-mono-tech">
-                      {project.tags.slice(0, 4).map((tag) => (
+                    {/* Tech stack tags */}
+                    <div className="flex flex-wrap gap-1.5 font-mono-tech">
+                      {project.tags.slice(0, 5).map((tag) => (
                         <span
                           key={tag}
-                          className="text-xs px-2.5 py-1 rounded-md bg-background/80 border border-border/80 text-foreground/90 transition-colors duration-300 group-hover:border-border"
+                          className="text-xs px-2.5 py-1 rounded-md bg-background/80 border border-border/80 text-foreground/90"
                         >
                           {tag}
                         </span>
                       ))}
-                      {project.tags.length > 4 && (
+                      {project.tags.length > 5 && (
                         <span className="text-xs px-2.5 py-1 rounded-md bg-background/80 border border-border/80 text-muted-foreground">
-                          +{project.tags.length - 4} more
+                          +{project.tags.length - 5}
                         </span>
                       )}
                     </div>
                   </div>
 
-                  {/* Bottom bar with action links */}
-                  <div className="flex items-center justify-between pt-3 border-t border-border/50 font-mono-tech text-xs">
-                    <div className="flex items-center gap-3.5">
+                  {/* Card Footer: Always preserve Git Code & Live Demo links */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border/60 font-mono-tech text-xs">
+                    <div className="flex flex-wrap items-center gap-4">
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        tabIndex={isCenter ? 0 : -1}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline hover:opacity-80 transition-opacity"
+                        className="inline-flex items-center gap-1.5 font-bold text-primary hover:underline"
                       >
                         <Github size={14} />
-                        Source Code
+                        Git Code
                       </a>
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          tabIndex={isCenter ? 0 : -1}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 font-bold text-emerald-400 hover:underline hover:opacity-80 transition-opacity"
+                          className="inline-flex items-center gap-1.5 font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-indicator" />
                           Live Demo
@@ -535,17 +589,50 @@ export default function Projects() {
                         </a>
                       )}
                     </div>
-                    <span className="flex items-center gap-1 text-muted-foreground group-hover:text-foreground transition-colors font-medium">
+
+                    <button
+                      type="button"
+                      tabIndex={isCenter ? 0 : -1}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelected(project);
+                      }}
+                      className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors font-semibold"
+                    >
                       Specs
-                      <ArrowUpRight size={13} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-                    </span>
+                      <ArrowUpRight size={13} />
+                    </button>
                   </div>
                 </div>
-              </AnimatedCard>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Dot Indicators */}
+        <div className="mt-8 flex items-center justify-center gap-2" role="tablist" aria-label="Choose project">
+          {projects.map((p, i) => {
+            const active = i === activeIndex;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Show ${p.title}`}
+                onClick={() => goTo(i)}
+                className={`h-2 rounded-full transition-[width,background-color] duration-300 ${
+                  active ? "w-7 bg-primary" : "w-2 bg-border hover:bg-muted-foreground/60"
+                }`}
+              />
             );
           })}
         </div>
       </div>
+
+      <AnimatePresence>
+        {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
+      </AnimatePresence>
     </section>
   );
 }

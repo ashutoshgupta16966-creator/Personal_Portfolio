@@ -5,7 +5,7 @@ import { Mail, Linkedin, Github, Send, CheckCircle2, ArrowUpRight } from "lucide
 
 export default function Contact() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, amount: "some" });
 
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
@@ -25,9 +25,9 @@ export default function Contact() {
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header styled like video: Let's Build Something Exceptional. */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
+          initial={{ y: 16 }}
+          animate={inView ? { y: 0 } : undefined}
+          transition={{ duration: 0.45 }}
           className="mb-14"
         >
           <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
@@ -44,13 +44,13 @@ export default function Contact() {
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Video-inspired Terminal & Comms Hub */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.15 }}
+            initial={{ x: -16 }}
+            animate={inView ? { x: 0 } : undefined}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="lg:col-span-5 space-y-6"
           >
             {/* Terminal Window Card */}
-            <div className="rounded-3xl border border-white/10 bg-card/75 backdrop-blur-xl p-6 shadow-2xl shadow-black/50 overflow-hidden font-mono-tech">
+            <div className="rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xl p-6 shadow-2xl shadow-black/15 dark:shadow-black/50 overflow-hidden font-mono-tech">
               {/* Window Controls */}
               <div className="flex items-center justify-between pb-4 mb-4 border-b border-border/50 text-xs text-muted-foreground">
                 <div className="flex items-center gap-2">
@@ -65,14 +65,14 @@ export default function Contact() {
               <div className="space-y-3">
                 {[
                   { icon: Mail, label: "EMAIL", value: "ashutoshgupta16966@gmail.com", href: "mailto:ashutoshgupta16966@gmail.com" },
-                  { icon: Linkedin, label: "LINKEDIN", value: "ashutosh-gupta", href: "https://linkedin.com/in/ashutosh-gupta-9a8b07347" },
+                  { icon: Linkedin, label: "LINKEDIN", value: "ashutosh-gupta", href: "https://www.linkedin.com/in/ashutosh-gupta-910148381" },
                   { icon: Github, label: "GITHUB", value: "@ashutoshgupta16966-creator", href: "https://github.com/ashutoshgupta16966-creator" },
                 ].map(({ icon: Icon, label, value, href }) => (
                   <a
                     key={label}
                     href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                     data-testid={`link-contact-${label.toLowerCase()}`}
                     className="flex items-center justify-between p-3 rounded-xl bg-secondary/50 border border-border/70 hover:border-primary/50 hover:bg-secondary transition-all group"
                   >
@@ -96,9 +96,9 @@ export default function Contact() {
 
           {/* Right Column: Transmission Form */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.25 }}
+            initial={{ x: 16 }}
+            animate={inView ? { x: 0 } : undefined}
+            transition={{ duration: 0.5, delay: 0.16 }}
             className="lg:col-span-7"
           >
             {submitted ? (
@@ -106,11 +106,11 @@ export default function Contact() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4 }}
-                className="rounded-3xl border border-white/10 bg-card/75 backdrop-blur-xl p-10 text-center shadow-2xl font-mono-tech"
+                className="rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xl p-10 text-center shadow-2xl font-mono-tech"
                 data-testid="div-success-message"
               >
                 <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-5">
-                  <CheckCircle2 size={30} className="text-emerald-400" />
+                  <CheckCircle2 size={30} className="text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <h3 className="font-bold text-xl text-foreground mb-2">[TRANSMISSION RECEIVED]</h3>
                 <p className="text-muted-foreground text-sm max-w-md mx-auto mb-6">
@@ -130,7 +130,7 @@ export default function Contact() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="rounded-3xl border border-white/10 bg-card/75 backdrop-blur-xl p-7 sm:p-9 space-y-5 shadow-2xl shadow-black/50"
+                className="rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xl p-7 sm:p-9 space-y-5 shadow-2xl shadow-black/15 dark:shadow-black/50"
                 data-testid="form-contact"
               >
                 <div className="flex items-center justify-end pb-3 border-b border-border/50 font-mono-tech text-xs text-muted-foreground">

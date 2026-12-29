@@ -12,16 +12,16 @@ const highlights = [
 
 export default function About() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, amount: "some" });
 
   return (
     <section id="about" className="py-24 relative" ref={ref}>
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
+          initial={{ y: 16 }}
+          animate={inView ? { y: 0 } : undefined}
+          transition={{ duration: 0.45 }}
           className="mb-12"
         >
           <div className="flex items-center gap-2 font-mono-tech text-xs text-primary font-bold uppercase tracking-widest mb-2">
@@ -34,10 +34,10 @@ export default function About() {
 
         {/* Video-inspired Card Frame */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.65, delay: 0.15 }}
-          className="rounded-3xl border border-white/10 bg-card/70 backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-2xl shadow-black/50 relative overflow-hidden mb-8"
+          initial={{ y: 20 }}
+          animate={inView ? { y: 0 } : undefined}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="rounded-3xl border border-border/80 bg-card/75 backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-2xl shadow-black/15 dark:shadow-black/50 relative overflow-hidden mb-8"
         >
           {/* Subtle top accent gradient line */}
           <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-accent to-emerald-400 opacity-70" />
@@ -55,7 +55,7 @@ export default function About() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60" />
                 </div>
 
-                <div className="mt-3 flex items-center justify-center gap-2 py-1.5 px-3 rounded-xl bg-background/80 border border-border font-mono-tech text-xs text-emerald-400">
+                <div className="mt-3 flex items-center justify-center gap-2 py-1.5 px-3 rounded-xl bg-background/80 border border-border font-mono-tech text-xs text-emerald-600 dark:text-emerald-400">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-indicator" />
                   <span className="font-bold tracking-wider text-[11px]">OPEN TO OPPORTUNITIES</span>
                 </div>
@@ -104,9 +104,9 @@ export default function About() {
           {highlights.map(({ icon: Icon, label, sub }, i) => (
             <motion.div
               key={label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.25 + i * 0.08 }}
+              initial={{ y: 16 }}
+              animate={inView ? { y: 0 } : undefined}
+              transition={{ duration: 0.45, delay: 0.18 + i * 0.06 }}
               data-testid={`card-highlight-${i}`}
               className="rounded-2xl border border-border/70 bg-card/60 backdrop-blur-md p-5 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 group"
             >
