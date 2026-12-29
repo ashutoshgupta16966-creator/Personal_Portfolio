@@ -102,8 +102,8 @@ const projects: Project[] = [
     longDescription:
       "Smart Bharat is a full-stack civic tech platform that empowers Indian citizens to resolve everyday issues with AI-assisted guidance. It combines an intelligent chatbot companion, a real-time civic issue tracker, and a smart document assistant to simplify government and civic processes.",
     tags: ["Node.js", "Express.js", "EJS", "JavaScript", "CSS3"],
-    githubUrl: "https://github.com/ashutoshgupta16966-creator/smart-bharat",
-    liveUrl: "https://smart-bharat-q3xr.onrender.com",
+    githubUrl: "https://github.com/ashutoshgupta16966-creator/Smart_Bharat---Civic-Companion",
+    liveUrl: "https://smart-bharat-civic-companion-1.onrender.com/",
     status: "Web Application",
     icon: Globe,
     features: [
@@ -131,7 +131,7 @@ const projects: Project[] = [
       "QuizFunnel is a full-stack online quiz platform engineered for fair and secure assessments. Built with vanilla JavaScript on the frontend and a lightweight Node.js backend, it features randomized question pools, instant scoring, and a responsive interface. It deploys a strict Test Mode that integrates real-time face-tracking via WebRTC and auto-submits on violations.",
     tags: ["HTML5", "CSS3", "JavaScript", "Node.js", "WebRTC"],
     githubUrl: "https://github.com/ashutoshgupta16966-creator/QuizFunnel",
-    liveUrl: "https://quizfunnel.onrender.com",
+    liveUrl: "https://quiz-funnel-6xzg.onrender.com",
     status: "Full-Stack Web App",
     icon: HelpCircle,
     features: [
@@ -159,8 +159,8 @@ const projects: Project[] = [
     longDescription:
       "The AI-Powered Medical Assistant is a functional healthcare tool. It uses Optical Character Recognition (OCR) to parse prescription images, matches them against a local dataset of medicines, and leverages AI to suggest generic alternatives and compare market prices, including a store locator feature.",
     tags: ["Flask", "Python", "JavaScript", "Tesseract OCR", "Pandas"],
-    githubUrl: "https://github.com/ashutoshgupta16966-creator/AI-Powered-Medical-Assistant",
-    liveUrl: "https://ai-powered-medical-assistant-7ra9.onrender.com/",
+    githubUrl: "https://github.com/ashutoshgupta16966-creator/Medical_Assistant",
+    liveUrl: "https://medical-assistant-lfky.onrender.com",
     status: "AI & Healthcare Tool",
     icon: Stethoscope,
     features: [
@@ -187,7 +187,7 @@ const projects: Project[] = [
     longDescription:
       "A comprehensive data analytics project built in Python that demonstrates a full exploratory data analysis workflow on retail sales data. The project covers data loading and inspection, missing value handling, univariate and bivariate analysis, and time-based trend visualizations.",
     tags: ["Python", "Pandas", "NumPy", "Matplotlib", "Jupyter"],
-    githubUrl: "https://github.com/ashutoshgupta16966-creator/exploratory-data-analysis-tool",
+    githubUrl: "https://github.com/ashutoshgupta16966-creator/Exploratory_Data_Analysis",
     status: "Data Analytics Project",
     icon: BarChart3,
     features: [
