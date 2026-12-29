@@ -397,7 +397,7 @@ export default function Certificates() {
         <div className="mt-5 flex flex-col items-center gap-4">
           <div className="text-center max-w-xl px-2">
             <p className="font-mono-tech text-xs text-muted-foreground tabular-nums mb-1">
-              <span className="text-primary font-bold">{String(frontIndex + 1).padStart(2, "0")}</span>
+              <span className="text-[var(--gold-text)] font-bold">{String(frontIndex + 1).padStart(2, "0")}</span>
               <span className="mx-1.5 text-border">/</span>
               <span>{String(certificates.length).padStart(2, "0")}</span>
               <span className="mx-2 text-border">|</span>
@@ -479,7 +479,7 @@ export default function Certificates() {
             >
               <div className="flex items-start justify-between gap-4 p-4 sm:p-5 border-b border-border/70">
                 <div className="min-w-0">
-                  <p className="font-mono-tech text-[11px] uppercase tracking-wider text-primary font-semibold mb-1">
+                  <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--gold-text)] font-semibold mb-1">
                     {activeCert.kind}
                   </p>
                   <h3 id="cert-modal-title" className="text-lg sm:text-xl font-black text-foreground text-balance">

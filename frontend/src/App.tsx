@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -36,7 +36,7 @@ function Portfolio() {
   }, [dark]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground transition-colors duration-500 tech-grid-bg relative selection:bg-primary/30 selection:text-white">
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-200 tech-grid-bg relative">
       <Navbar dark={dark} onToggleDark={() => setDark(!dark)} />
       <main className="relative z-10">
         <Hero />

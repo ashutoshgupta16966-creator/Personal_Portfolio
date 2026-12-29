@@ -37,10 +37,10 @@ export default function About() {
           initial={{ y: 20 }}
           animate={inView ? { y: 0 } : undefined}
           transition={{ duration: 0.55, delay: 0.1 }}
-          className="rounded-3xl border border-border/80 bg-card/75 backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-2xl shadow-black/15 dark:shadow-black/50 relative overflow-hidden mb-8"
+          className="rounded-3xl metallic-card p-6 sm:p-8 md:p-10 relative overflow-hidden mb-8"
         >
-          {/* Subtle top accent gradient line */}
-          <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-accent to-emerald-400 opacity-70" />
+          {/* Subtle top specular brushed gold/silver hairline */}
+          <div className="absolute top-0 left-0 right-0 h-px specular-top-rule" />
 
           <div className="grid lg:grid-cols-12 gap-8 md:gap-10 items-center">
             {/* Left: Framed Photo Card (Frame 00:03 style) */}
@@ -55,8 +55,8 @@ export default function About() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-60" />
                 </div>
 
-                <div className="mt-3 flex items-center justify-center gap-2 py-1.5 px-3 rounded-xl bg-background/80 border border-border font-mono-tech text-xs text-emerald-600 dark:text-emerald-400">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-indicator" />
+                <div className="mt-3 flex items-center justify-center gap-2 py-1.5 px-3 rounded-xl bg-background/85 border border-[var(--border-gold)] font-mono-tech text-xs text-[var(--gold-text)]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--gold)] pulse-indicator" />
                   <span className="font-bold tracking-wider text-[11px]">OPEN TO OPPORTUNITIES</span>
                 </div>
               </div>
@@ -85,7 +85,7 @@ export default function About() {
                     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                   }}
                   data-testid="link-about-contact"
-                  className="font-mono-tech text-xs font-bold text-primary hover:text-primary/80 transition-colors inline-flex items-center gap-1.5"
+                  className="font-mono-tech text-xs font-bold text-[var(--gold-text)] hover:underline transition-colors inline-flex items-center gap-1.5"
                 >
                   <span>LET'S WORK TOGETHER</span>
                   <span>&rarr;</span>
@@ -108,10 +108,11 @@ export default function About() {
               animate={inView ? { y: 0 } : undefined}
               transition={{ duration: 0.45, delay: 0.18 + i * 0.06 }}
               data-testid={`card-highlight-${i}`}
-              className="rounded-2xl border border-border/70 bg-card/60 backdrop-blur-md p-5 hover:border-primary/40 hover:-translate-y-1 transition-all duration-300 group"
+              className="relative overflow-hidden rounded-2xl metallic-card p-5 hover:-translate-y-1 transition-transform duration-300 group"
             >
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:bg-primary/15 transition-all">
-                <Icon size={18} className="text-primary" />
+              <div className="metallic-sheen" />
+              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-[var(--border-gold)] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <Icon size={18} className="text-[var(--gold-text)]" />
               </div>
               <div className="text-lg font-black text-foreground mb-0.5">{label}</div>
               <div className="text-xs font-mono-tech text-muted-foreground">{sub}</div>

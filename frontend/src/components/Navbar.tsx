@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Moon, Sun, Menu, X, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
@@ -50,10 +50,10 @@ export default function Navbar({ dark, onToggleDark }: NavbarProps) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pt-3 md:pt-4 px-3 sm:px-4 transition-all duration-300">
       <div
-        className={`max-w-6xl mx-auto rounded-full px-4 sm:px-5 h-14 flex items-center justify-between gap-3 transition-all duration-300 ${
+        className={`max-w-6xl mx-auto rounded-full px-4 sm:px-5 h-14 flex items-center justify-between gap-3 transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled
-            ? "bg-card/85 backdrop-blur-xl border border-border/80 shadow-2xl shadow-black/20"
-            : "bg-card/55 backdrop-blur-md border border-border/40"
+            ? "bg-card/90 backdrop-blur-xl border border-[var(--border-gold)] shadow-[0_12px_34px_-12px_rgba(0,0,0,0.35)]"
+            : "bg-card/70 backdrop-blur-md border border-[var(--border-silver)]"
         }`}
       >
         <a
@@ -65,8 +65,8 @@ export default function Navbar({ dark, onToggleDark }: NavbarProps) {
           className="flex items-center gap-2.5 font-bold text-sm tracking-tight text-foreground hover:opacity-90 transition-opacity shrink-0"
         >
           <span className="relative flex h-2 w-2">
-            <span className="pulse-indicator absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            <span className="pulse-indicator absolute inline-flex h-full w-full rounded-full bg-[var(--gold)] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--gold)]" />
           </span>
           <span className="font-extrabold text-foreground whitespace-nowrap">Ashutosh Gupta</span>
         </a>
@@ -84,10 +84,10 @@ export default function Navbar({ dark, onToggleDark }: NavbarProps) {
                   handleNavClick(link.href);
                 }}
                 data-testid={`nav-link-${link.label.toLowerCase()}`}
-                className={`px-3 py-1.5 rounded-full transition-all duration-200 whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-full transition-[color,background-color,border-color] duration-200 whitespace-nowrap ${
                   isActive
-                    ? "text-primary bg-primary/10 border border-primary/20 font-semibold shadow-sm"
-                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/60 border border-transparent"
+                    ? "text-[var(--gold-text)] bg-primary/10 border border-[var(--border-gold)] font-semibold shadow-sm"
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/70 border border-transparent"
                 }`}
               >
                 {link.label}
@@ -112,7 +112,7 @@ export default function Navbar({ dark, onToggleDark }: NavbarProps) {
               e.preventDefault();
               handleNavClick("#projects");
             }}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono-tech font-bold bg-primary text-primary-foreground hover:opacity-90 transition-all shadow-md shadow-primary/20"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono-tech font-bold metallic-btn"
           >
             Projects
             <ArrowUpRight size={13} />
@@ -146,7 +146,7 @@ export default function Navbar({ dark, onToggleDark }: NavbarProps) {
                   }}
                   className={`px-4 py-2.5 rounded-2xl transition-colors ${
                     isActive
-                      ? "text-primary bg-primary/10 border border-primary/20 font-bold"
+                      ? "text-[var(--gold-text)] bg-primary/10 border border-[var(--border-gold)] font-bold"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary border border-transparent"
                   }`}
                 >

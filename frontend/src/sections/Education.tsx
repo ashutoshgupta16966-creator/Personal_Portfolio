@@ -13,10 +13,10 @@ const milestones = [
       "Pursuing a degree in Computer Science and Engineering with a focus on Python, Data Analytics, AI/ML, and Intelligent Systems.",
     highlights: ["Python", "Data Analytics", "AI / ML", "Intelligent Systems", "React", "TypeScript"],
     icon: GraduationCap,
-    accent: "from-primary/12 via-transparent to-accent/5",
-    iconWrap: "border-primary/25 bg-primary/10 text-primary",
-    badge: "bg-primary/10 text-primary border-primary/20",
-    dotColor: "bg-emerald-400",
+    accent: "from-primary/[0.08] via-transparent to-transparent",
+    iconWrap: "border-[var(--border-gold)] bg-primary/10 text-[var(--gold-text)]",
+    badge: "bg-primary/10 text-[var(--gold-text)] border-[var(--border-gold)]",
+    dotColor: "bg-[var(--gold)]",
     link: null,
   },
   {
@@ -29,10 +29,10 @@ const milestones = [
       "Completed foundational enterprise-grade cybersecurity awareness training alongside the Generative AI Essentials track featured in the Certified showcase below.",
     highlights: ["Cybersecurity", "TCS iON", "AI for All"],
     icon: Shield,
-    accent: "from-accent/10 via-transparent to-primary/5",
-    iconWrap: "border-accent/25 bg-accent/10 text-accent",
-    badge: "bg-accent/10 text-accent border-accent/20",
-    dotColor: "bg-primary",
+    accent: "from-accent/[0.06] via-transparent to-transparent",
+    iconWrap: "border-[var(--border-silver)] bg-secondary/80 text-foreground",
+    badge: "bg-secondary/80 text-foreground border-[var(--border-silver)]",
+    dotColor: "bg-[var(--silver)]",
     link: { label: "View certificates below", href: "#certificates" },
   },
   {
@@ -45,10 +45,10 @@ const milestones = [
       "Designed, built, and deployed projects spanning student collaboration (CampusSync), multiplayer game logic (RajaChess), civic tech (Smart Bharat), proctored quizzes (QuizFunnel), healthcare OCR (Medical Assistant), and retail sales EDA.",
     highlights: ["React", "Node.js", "Flask", "Pandas", "Render"],
     icon: Compass,
-    accent: "from-emerald-500/10 via-transparent to-cyan-500/5",
-    iconWrap: "border-emerald-500/25 bg-emerald-500/10 text-emerald-500 dark:text-emerald-400",
-    badge: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-    dotColor: "bg-cyan-400",
+    accent: "from-primary/[0.07] via-transparent to-transparent",
+    iconWrap: "border-[var(--border-gold)] bg-primary/10 text-[var(--gold-text)]",
+    badge: "bg-primary/10 text-[var(--gold-text)] border-[var(--border-gold)]",
+    dotColor: "bg-[var(--gold-hi)]",
     link: { label: "Explore projects", href: "#projects" },
   },
 ];
@@ -92,8 +92,11 @@ export default function Education() {
             aria-hidden="true"
           >
             <motion.div
-              className="absolute top-0 left-0 w-full h-full origin-top bg-gradient-to-b from-primary via-accent to-emerald-400"
-              style={reduce ? { scaleY: 1 } : { scaleY: lineScale }}
+              className="absolute top-0 left-0 w-full h-full origin-top"
+              style={{
+                ...(reduce ? { scaleY: 1 } : { scaleY: lineScale }),
+                background: "linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 55%, var(--silver) 100%)",
+              }}
             />
           </div>
 
@@ -119,7 +122,9 @@ export default function Education() {
                     />
                   </div>
 
-                  <div className="rounded-2xl border border-border/80 bg-card/80 backdrop-blur-md p-6 md:p-7 hover:shadow-xl hover:border-primary/40 transition-[border-color,box-shadow] duration-300 relative overflow-hidden">
+                  <div className="rounded-2xl metallic-card p-6 md:p-7 transition-transform duration-300 hover:-translate-y-0.5 relative overflow-hidden group">
+                    <div className="metallic-sheen" />
+                    <div className="absolute top-0 inset-x-0 h-px specular-top-rule pointer-events-none" />
                     <div className={`absolute inset-0 bg-gradient-to-br ${entry.accent} pointer-events-none`} />
                     <div className="relative">
                       <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
@@ -141,7 +146,7 @@ export default function Education() {
                       </div>
 
                       <p className="font-mono-tech text-xs text-muted-foreground mb-4 inline-flex items-center gap-2">
-                        <MapPin size={13} className="text-primary shrink-0" />
+                        <MapPin size={13} className="text-[var(--gold-text)] shrink-0" />
                         <span>{entry.organization}</span>
                       </p>
 
@@ -168,7 +173,7 @@ export default function Education() {
                               e.preventDefault();
                               document.getElementById(entry.link!.href.slice(1))?.scrollIntoView({ behavior: "smooth" });
                             }}
-                            className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-primary hover:underline shrink-0"
+                            className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[var(--gold-text)] hover:underline shrink-0"
                           >
                             {entry.link.label}
                             <ArrowDown size={13} />

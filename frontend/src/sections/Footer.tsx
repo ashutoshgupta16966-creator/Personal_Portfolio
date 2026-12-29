@@ -26,7 +26,7 @@ export default function Footer() {
               target={href.startsWith("mailto:") ? undefined : "_blank"}
               rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
               data-testid={`link-footer-${label.toLowerCase()}`}
-              className="w-8 h-8 rounded-lg bg-secondary/80 border border-border/70 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-secondary transition-all"
+              className="w-8 h-8 rounded-lg bg-[var(--elevated)] border border-[var(--border-silver)] flex items-center justify-center text-muted-foreground hover:text-[var(--gold-text)] hover:border-[var(--border-gold)] transition-colors"
               aria-label={label}
             >
               <Icon size={14} />
@@ -35,7 +35,7 @@ export default function Footer() {
 
           <button
             onClick={scrollToTop}
-            className="w-8 h-8 rounded-lg bg-secondary/80 border border-border/70 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all ml-2"
+            className="w-8 h-8 rounded-lg bg-[var(--elevated)] border border-[var(--border-silver)] flex items-center justify-center text-muted-foreground hover:text-[var(--gold-text)] hover:border-[var(--border-gold)] transition-colors ml-2"
             aria-label="Back to top"
             title="Return to top"
           >

@@ -50,13 +50,14 @@ export default function Contact() {
             className="lg:col-span-5 space-y-6"
           >
             {/* Terminal Window Card */}
-            <div className="rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xl p-6 shadow-2xl shadow-black/15 dark:shadow-black/50 overflow-hidden font-mono-tech">
+            <div className="relative rounded-3xl metallic-card p-6 overflow-hidden font-mono-tech">
+              <div className="absolute top-0 inset-x-0 h-px specular-top-rule pointer-events-none" />
               {/* Window Controls */}
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-border/50 text-xs text-muted-foreground">
+              <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--border-silver)] text-xs text-muted-foreground">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--gold)] opacity-85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--silver)] opacity-80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-border" />
                 </div>
                 <span className="text-[11px] text-muted-foreground">node --session active</span>
               </div>
@@ -74,20 +75,20 @@ export default function Contact() {
                     target={href.startsWith("mailto:") ? undefined : "_blank"}
                     rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                     data-testid={`link-contact-${label.toLowerCase()}`}
-                    className="flex items-center justify-between p-3 rounded-xl bg-secondary/50 border border-border/70 hover:border-primary/50 hover:bg-secondary transition-all group"
+                    className="flex items-center justify-between p-3 rounded-xl bg-[var(--elevated)] border border-[var(--border-silver)] hover:border-[var(--border-gold)] transition-colors group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:scale-105 transition-transform">
+                      <div className="w-8 h-8 rounded-lg bg-primary/10 border border-[var(--border-gold)] flex items-center justify-center text-[var(--gold-text)] group-hover:scale-105 transition-transform">
                         <Icon size={14} />
                       </div>
                       <div>
                         <div className="text-[10px] text-muted-foreground uppercase">{label}</div>
-                        <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors truncate max-w-[200px] sm:max-w-none">
+                        <div className="text-xs font-bold text-foreground group-hover:text-[var(--gold-text)] transition-colors truncate max-w-[200px] sm:max-w-none">
                           {value}
                         </div>
                       </div>
                     </div>
-                    <ArrowUpRight size={13} className="text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight size={13} className="text-muted-foreground group-hover:text-[var(--gold-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                 ))}
               </div>
@@ -106,11 +107,11 @@ export default function Contact() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4 }}
-                className="rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xl p-10 text-center shadow-2xl font-mono-tech"
+                className="rounded-3xl metallic-card p-10 text-center font-mono-tech"
                 data-testid="div-success-message"
               >
-                <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-5">
-                  <CheckCircle2 size={30} className="text-emerald-600 dark:text-emerald-400" />
+                <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-[var(--border-gold)] flex items-center justify-center mx-auto mb-5">
+                  <CheckCircle2 size={30} className="text-[var(--gold-text)]" />
                 </div>
                 <h3 className="font-bold text-xl text-foreground mb-2">[TRANSMISSION RECEIVED]</h3>
                 <p className="text-muted-foreground text-sm max-w-md mx-auto mb-6">
@@ -130,10 +131,11 @@ export default function Contact() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xl p-7 sm:p-9 space-y-5 shadow-2xl shadow-black/15 dark:shadow-black/50"
+                className="relative rounded-3xl metallic-card p-7 sm:p-9 space-y-5 overflow-hidden"
                 data-testid="form-contact"
               >
-                <div className="flex items-center justify-end pb-3 border-b border-border/50 font-mono-tech text-xs text-muted-foreground">
+                <div className="absolute top-0 inset-x-0 h-px specular-top-rule pointer-events-none" />
+                <div className="flex items-center justify-end pb-3 border-b border-[var(--border-silver)] font-mono-tech text-xs text-muted-foreground">
                   <span>ENCRYPTED</span>
                 </div>
 
@@ -190,7 +192,7 @@ export default function Contact() {
                   type="submit"
                   disabled={loading}
                   data-testid="button-submit-contact"
-                  className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 bg-primary text-primary-foreground rounded-xl font-mono-tech font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-all disabled:opacity-60 shadow-xl shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-0.5 active:scale-95"
+                  className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-mono-tech font-bold text-xs uppercase tracking-wider metallic-btn disabled:opacity-60 hover:-translate-y-0.5 active:scale-[0.98]"
                 >
                   {loading ? (
                     <span className="inline-block w-4 h-4 border-2 border-primary-foreground/40 border-t-primary-foreground rounded-full animate-spin" />

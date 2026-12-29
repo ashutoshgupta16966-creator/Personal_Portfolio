@@ -125,8 +125,8 @@ export default function Hero() {
         <WaveGrid />
         <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background" />
       </div>
-      <div className="absolute top-1/4 left-1/10 w-[420px] h-[420px] bg-primary/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/10 w-[380px] h-[380px] bg-accent/10 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/10 w-[420px] h-[420px] bg-primary/[0.08] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/10 w-[380px] h-[380px] bg-accent/[0.08] rounded-full blur-[130px] pointer-events-none" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 w-full">
         <motion.div
@@ -139,8 +139,8 @@ export default function Hero() {
             <span className="text-muted-foreground hidden sm:inline">CSE B.TECH &apos;29</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-indicator" />
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-[var(--gold-text)] border border-[var(--border-gold)] text-[11px] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--gold)] pulse-indicator" />
               OPEN TO OPPORTUNITIES
             </span>
           </div>
@@ -163,7 +163,7 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.15 }}
             >
               Build The{" "}
-              <span className="text-primary drop-shadow-[0_0_24px_hsl(var(--primary)/0.35)]">
+              <span className="text-[var(--gold-text)] dark:text-[var(--gold-hi)] drop-shadow-[0_0_24px_rgba(212,175,55,0.22)]">
                 Future
               </span>
               <br />
@@ -187,9 +187,9 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.35 }}
             >
               {[
-                { label: "3+ Deployed Projects", color: "text-primary border-primary/30 bg-primary/10" },
-                { label: "5+ Certifications", color: "text-violet-600 dark:text-violet-400 border-violet-500/30 bg-violet-500/10" },
-                { label: "Python · SQL", color: "text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10" },
+                { label: "3+ Deployed Projects", color: "text-[var(--gold-text)] border-[var(--border-gold)] bg-primary/[0.08]" },
+                { label: "5+ Certifications", color: "text-foreground border-[var(--border-silver)] bg-secondary/80" },
+                { label: "Python · SQL", color: "text-[var(--gold-text)] border-[var(--border-gold)] bg-primary/[0.06]" },
               ].map(({ label, color }) => (
                 <span
                   key={label}
@@ -209,14 +209,14 @@ export default function Hero() {
               <button
                 onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
                 data-testid="button-view-work"
-                className="px-7 py-3.5 bg-primary text-primary-foreground rounded-xl font-mono-tech font-bold text-xs uppercase tracking-wider hover:opacity-95 transition-all shadow-xl shadow-primary/25 hover:shadow-primary/45 hover:-translate-y-0.5 active:scale-95"
+                className="px-7 py-3.5 rounded-xl font-mono-tech font-bold text-xs uppercase tracking-wider metallic-btn hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 Explore Projects &rarr;
               </button>
               <button
                 onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
                 data-testid="button-get-in-touch"
-                className="px-7 py-3.5 bg-card/70 backdrop-blur-md text-foreground rounded-xl font-mono-tech font-bold text-xs uppercase tracking-wider hover:bg-card transition-all border border-border/80 hover:border-primary/50 hover:-translate-y-0.5 active:scale-95"
+                className="px-7 py-3.5 rounded-xl font-mono-tech font-bold text-xs uppercase tracking-wider metallic-btn-silver hover:-translate-y-0.5 active:scale-[0.98]"
               >
                 Initiate Contact
               </button>
@@ -259,36 +259,37 @@ export default function Hero() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
             >
-              <div className="relative rounded-3xl border border-border/80 bg-gradient-to-b from-card/85 to-card/55 backdrop-blur-2xl p-4 shadow-2xl shadow-black/25 dark:shadow-black/60 overflow-hidden">
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-background/50 border border-border/60">
+              <div className="relative rounded-3xl metallic-card p-4 overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-px specular-top-rule pointer-events-none" />
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/5] bg-background/50 border border-[var(--border-silver)]">
                   <img
                     src="/assets/profile.jpeg"
                     alt="Ashutosh Gupta"
-                    className="w-full h-full object-cover object-top filter contrast-[1.05] brightness-95 hover:scale-105 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover object-top filter contrast-[1.04] hover:scale-105 transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-80" />
-                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-card/85 backdrop-blur-md border border-border/80">
+                  <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-transparent opacity-80" />
+                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-card/90 backdrop-blur-md border border-[var(--border-gold)]">
                     <div className="flex items-center justify-between text-xs font-mono-tech">
                       <span className="text-foreground font-bold flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 pulse-indicator" />
+                        <span className="w-2 h-2 rounded-full bg-[var(--gold)] pulse-indicator" />
                         AVAILABLE FOR ROLES
                       </span>
                       <span className="text-muted-foreground text-[10px]">MATHURA, IN</span>
                     </div>
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-border/40 font-mono-tech text-center">
-                  <div className="p-2 rounded-xl bg-secondary/40 border border-border/40">
-                    <div className="text-xs text-muted-foreground">DEGREE</div>
+                <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-[var(--border-silver)] font-mono-tech text-center">
+                  <div className="p-2 rounded-xl bg-[var(--elevated)] border border-[var(--border-silver)]">
+                    <div className="text-[11px] text-muted-foreground">DEGREE</div>
                     <div className="text-xs font-bold text-foreground mt-0.5">B.Tech CSE</div>
                   </div>
-                  <div className="p-2 rounded-xl bg-secondary/40 border border-border/40">
-                    <div className="text-xs text-muted-foreground">PROJECTS</div>
-                    <div className="text-xs font-bold text-primary mt-0.5">3+ Built</div>
+                  <div className="p-2 rounded-xl bg-[var(--elevated)] border border-[var(--border-silver)]">
+                    <div className="text-[11px] text-muted-foreground">PROJECTS</div>
+                    <div className="text-xs font-bold text-[var(--gold-text)] mt-0.5">3+ Built</div>
                   </div>
-                  <div className="p-2 rounded-xl bg-secondary/40 border border-border/40">
-                    <div className="text-xs text-muted-foreground">DOMAIN</div>
-                    <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">AI &amp; Data</div>
+                  <div className="p-2 rounded-xl bg-[var(--elevated)] border border-[var(--border-silver)]">
+                    <div className="text-[11px] text-muted-foreground">DOMAIN</div>
+                    <div className="text-xs font-bold text-foreground mt-0.5">AI &amp; Data</div>
                   </div>
                 </div>
               </div>
