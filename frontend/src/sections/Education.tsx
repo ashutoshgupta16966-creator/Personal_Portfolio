@@ -1,6 +1,6 @@
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { GraduationCap, MapPin, Calendar, Shield, ArrowDown, Compass } from "lucide-react";
+import { GraduationCap, MapPin, Calendar, ArrowDown, Compass } from "lucide-react";
 
 const milestones = [
   {
@@ -18,22 +18,6 @@ const milestones = [
     badge: "bg-[var(--sapphire-soft)] text-[var(--sapphire)] border-[var(--sapphire-border)]",
     dotColor: "bg-[var(--sapphire)]",
     link: null,
-  },
-  {
-    eyebrow: "Digital learning",
-    title: "TCS iON Cybersecurity Awareness",
-    subtitle: "TCS Foundation — AI for All Initiative",
-    organization: "TCS iON (MPIT - CoE / TCS Foundation)",
-    period: "Jun 2026",
-    description:
-      "Completed foundational enterprise-grade cybersecurity awareness training alongside the Generative AI Essentials track featured in the Certified showcase below.",
-    highlights: ["Cybersecurity", "TCS iON", "AI for All"],
-    icon: Shield,
-    accent: "from-[color:var(--cyan-soft)] via-transparent to-transparent",
-    iconWrap: "border-[var(--cyan-border)] bg-[var(--cyan-soft)] text-[var(--cyan)]",
-    badge: "bg-[var(--cyan-soft)] text-[var(--cyan)] border-[var(--cyan-border)]",
-    dotColor: "bg-[var(--cyan)]",
-    link: { label: "View certificates below", href: "#certificates" },
   },
   {
     eyebrow: "Hands-on engineering",
